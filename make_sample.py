@@ -14,9 +14,32 @@ LINES = [
     "Review after 2 weeks. Get HbA1c done.",
 ]
 
+def _find_font(size=30):
+    """Find a usable TrueType font on Windows, Linux or macOS."""
+    import glob, os, platform
+    candidates = [
+        "C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/calibri.ttf", "C:/Windows/Fonts/consola.ttf",
+        "/System/Library/Fonts/Helvetica.ttc", "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]
+    for f in candidates:
+        if os.path.exists(f):
+            try:
+                return ImageFont.truetype(f, size)
+            except Exception:
+                pass
+    matches = glob.glob("/usr/share/fonts/**/DejaVuSans.ttf", recursive=True)
+    if matches:
+        try:
+            return ImageFont.truetype(matches[0], size)
+        except Exception:
+            pass
+    return ImageFont.load_default()
+
+
 def make(path="sample_rx.png", lines=LINES, size=30):
-    f = (glob.glob("/usr/share/fonts/**/DejaVuSans.ttf", recursive=True) or [None])[0]
-    font = ImageFont.truetype(f, size) if f else ImageFont.load_default()
+    font = _find_font(size)
     img = Image.new("RGB", (1300, 80 + 60 * len(lines)), "white")
     d = ImageDraw.Draw(img)
     for i, t in enumerate(lines):

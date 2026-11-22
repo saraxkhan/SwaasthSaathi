@@ -7,7 +7,16 @@ TRAIN_MEDS = [("Metformin", [500, 850, 1000]), ("Glimepiride", [1, 2]), ("Telmis
               ("Amlodipine", [2.5, 5, 10]), ("Losartan", [25, 50]), ("Atorvastatin", [10, 20, 40]),
               ("Rosuvastatin", [5, 10]), ("Omeprazole", [20, 40]), ("Pantoprazole", [40]),
               ("Levothyroxine", [25, 50, 75, 100]), ("Aspirin", [75, 150]), ("Paracetamol", [500, 650]),
-              ("Azithromycin", [250, 500]), ("Amoxicillin", [250, 500]), ("Cetirizine", [5, 10])]
+              ("Azithromycin", [250, 500]), ("Amoxicillin", [250, 500]), ("Cetirizine", [5, 10]),
+              ("Glibenclamide", [2.5, 5]), ("Pioglitazone", [15, 30]), ("Enalapril", [2.5, 5, 10]),
+              ("Lisinopril", [5, 10]), ("Carvedilol", [3.125, 6.25, 12.5]), ("Bisoprolol", [2.5, 5]),
+              ("Spironolactone", [25, 50]), ("Hydrochlorothiazide", [12.5, 25]), ("Simvastatin", [10, 20]),
+              ("Fenofibrate", [145, 160]), ("Esomeprazole", [20, 40]), ("Domperidone", [10]),
+              ("Ondansetron", [4, 8]), ("Levocetirizine", [5]), ("Fexofenadine", [120, 180]),
+              ("Cefixime", [200]), ("Ciprofloxacin", [250, 500]), ("Doxycycline", [100]),
+              ("Metronidazole", [200, 400]), ("Diclofenac", [50]), ("Naproxen", [250, 500]),
+              ("Methylcobalamin", [500, 1500]), ("Folic Acid", [5]), ("Diltiazem", [30, 60]),
+              ("Nifedipine", [10, 20]), ("Warfarin", [1, 2, 5]), ("Salbutamol", [2, 4]), ("Prednisolone", [5, 10])]
 # Held-out names never seen in training. First five are in the app's dictionary, last five are not.
 TEST_MEDS = [("Montelukast", [10]), ("Metoprolol", [25, 50]), ("Atenolol", [25, 50]), ("Clopidogrel", [75]),
              ("Ramipril", [2.5, 5]), ("Nebivolol", [2.5, 5]), ("Dapagliflozin", [10]), ("Teneligliptin", [20]),
@@ -22,10 +31,66 @@ OTHER = ["Clinic: City Care, 12 Hazratganj, Lucknow", "Reg. No. 45821", "BP 130/
          "Patient: {p}   Age: {a}", "Diagnosis: Type 2 diabetes, hypertension", "Advice: low salt diet, walk daily",
          "Next visit as advised", "Signature", "Phone: 0522-4001234", "Fasting sugar 142 mg/dl"]
 DOCS = ["Dr. Anil Verma, MD", "Dr. Neha Singh, MBBS", "Dr. R. K. Mishra, DM", "Dr. Sana Khan, MD"]
-FONTS = [f for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
-                     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-                     "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
-                     "/usr/share/fonts/truetype/freefont/FreeSans.ttf"] if glob.glob(f)]
+
+
+def _find_system_fonts():
+    """Find available TrueType/OpenType fonts across Windows, Linux, and macOS."""
+    import glob, os, platform
+    candidates = []
+    system = platform.system()
+
+    if system == "Windows":
+        windir = os.environ.get("WINDIR", r"C:\Windows")
+        fonts_dir = os.path.join(windir, "Fonts")
+        for name in ["arial.ttf", "calibri.ttf", "segoeui.ttf", "times.ttf",
+                     "georgia.ttf", "consola.ttf", "cour.ttf"]:
+            p = os.path.join(fonts_dir, name)
+            if os.path.exists(p):
+                candidates.append(p)
+    elif system == "Darwin":  # macOS
+        for d in ["/System/Library/Fonts", "/System/Library/Fonts/Supplemental", "/Library/Fonts"]:
+            if os.path.exists(d):
+                candidates.extend(glob.glob(f"{d}/*.ttf") + glob.glob(f"{d}/*.ttc"))
+    else:  # Linux / Unix
+        linux_defaults = [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+        ]
+        candidates = [f for f in linux_defaults if glob.glob(f)]
+        if not candidates:
+            candidates = glob.glob("/usr/share/fonts/**/*.ttf", recursive=True)
+
+    # Validate that Pillow can load them
+    usable = []
+    for f in candidates:
+        try:
+            ImageFont.truetype(f, 28)
+            usable.append(f)
+        except Exception:
+            pass
+    return usable
+
+
+FONTS = _find_system_fonts()
+import platform
+print(f"synth: using {len(FONTS)} font(s) on {platform.system()}: {FONTS}")
+
+
+def med_segments(rng, pool, no_prefix_rate=0.3):
+    """Return ([(text, label), ...], truth) for one medicine line, with token-level labels."""
+    name, doses = rng.choice(pool)
+    dose = rng.choice(doses)
+    gap = rng.choice([" ", ""])
+    timing, times = rng.choice(TIMINGS)
+    food = rng.choice(FOODS)
+    dur_s, dur = rng.choice(DURS)
+    pre = "" if rng.random() < no_prefix_rate else rng.choice([p for p in PREFIX if p])
+    segs = [(pre, "FORM"), (name, "DRUG"), (f"{dose:g}{gap}mg", "DOSE"), (timing, "FREQ"), (food, "FOOD"), (dur_s, "DUR")]
+    truth = {"name": name, "dose": f"{dose:g} mg", "times": times, "duration_days": dur}
+    return [x for x in segs if x[0]], truth
 
 
 def med_line(rng, pool, no_prefix_rate=0.3):
@@ -65,7 +130,10 @@ def make_prescription(rng, pool, n_meds=None):
 
 
 def render(lines, rng, path):
-    font = ImageFont.truetype(rng.choice(FONTS), rng.randint(26, 34))
+    if FONTS:
+        font = ImageFont.truetype(rng.choice(FONTS), rng.randint(26, 34))
+    else:
+        font = ImageFont.load_default()
     img = Image.new("L", (1300, 90 + 58 * len(lines)), rng.randint(235, 255))
     d = ImageDraw.Draw(img)
     for i, t in enumerate(lines):

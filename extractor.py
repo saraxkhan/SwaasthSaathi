@@ -88,6 +88,10 @@ def clean_line(line: str) -> str:
     t = re.sub(r"(?<=[A-Za-z0-9])x(?=\s*\d)", " x ", t)   # '1-0-1x5days' -> '1-0-1 x 5days'
     t = re.sub(r"(\d)\s*[.\-]\s*(?=(?:days?|weeks?)\b)", r"\1 ", t, flags=re.I)  # '30.days'
     t = re.sub(r"(\d)(days?|weeks?)\b", r"\1 \2", t, flags=re.I)                 # '5days'
+    # OCR unit repair: 'ma' or 'rng' -> 'mg', 'rnl' -> 'ml', '8D' -> 'BD'
+    t = re.sub(r"\b(\d+(?:\.\d+)?)\s*(?:ma|rng)\b", r"\1 mg", t)
+    t = re.sub(r"\b(\d+(?:\.\d+)?)\s*rnl\b", r"\1 ml", t)
+    t = re.sub(r"\b8D\b", "BD", t)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -160,11 +164,13 @@ def ocr_lines_with_confidence(img: Image.Image):
     return out
 
 
-def scan_prescription(path: str, line_filter=None) -> dict:
+def scan_prescription(path: str, line_filter=None, medicine_parser=None) -> dict:
     """OCR an image, parse it, and flag medicines that need the user's attention."""
     lines = ocr_lines_with_confidence(Image.open(path))
     text = "\n".join(t for t, _ in lines)
     out = parse_prescription(text, line_filter)
+    if medicine_parser is not None:  # e.g. the trained token tagger
+        out["medicines"] = medicine_parser(text)
     out["raw_text"] = text
     for m in out["medicines"]:
         confs = [c for t, c in lines if m["line"].split()[0:1] and m["name"].split()[0].lower()[:4] in t.lower()]

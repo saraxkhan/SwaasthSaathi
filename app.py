@@ -8,10 +8,22 @@ import streamlit as st
 import db
 import notifier
 import reminders
+import risk
 from extractor import scan_prescription
 
 st.set_page_config(page_title="SwasthSaathi", page_icon="🩺", layout="wide")
 con = db.connect()
+
+
+@st.cache_resource
+def risk_model():
+    return risk.train_default()
+
+
+@st.cache_resource
+def ner_tagger():
+    import ner_tagger
+    return ner_tagger.train_default()
 
 st.sidebar.title("SwasthSaathi")
 page = st.sidebar.radio("Go to", ["Patient setup", "Scan prescription", "Health timeline",
@@ -57,12 +69,17 @@ elif page == "Scan prescription":
         st.image(up, width=420)
         with tempfile.NamedTemporaryFile(delete=False, suffix=".png") as f:
             f.write(up.getbuffer())
-        use_ml = st.checkbox("Use ML line classifier (hybrid mode)")
-        line_filter = None
-        if use_ml:
+        mode = st.radio("Extraction method", ["Rules", "Hybrid (ML line classifier + rules)",
+                                              "Trained token tagger (NER)"], horizontal=True)
+        line_filter = medicine_parser = None
+        if mode.startswith("Hybrid"):
             from line_classifier import is_medicine_line
             line_filter = is_medicine_line
-        parsed = scan_prescription(f.name, line_filter)
+        elif mode.startswith("Trained"):
+            import ner_tagger as nt
+            tagger = ner_tagger()
+            medicine_parser = lambda text: nt.parse_medicines(text, tagger)
+        parsed = scan_prescription(f.name, line_filter, medicine_parser)
         st.subheader("Extracted medicines (please verify)")
         if any(m["needs_check"] for m in parsed["medicines"]):
             st.warning("Some fields were read with low confidence or an unrecognised name. "
@@ -82,15 +99,25 @@ elif page == "Health timeline":
             meds = con.execute("SELECT name,dose,times,food,duration_days FROM medicines WHERE rx_id=?",
                                (r["rx_id"],)).fetchall()
             st.table([dict(m) for m in meds])
+    st.markdown("---")
+    csv_bytes = db.export_dose_log_csv(con, patient_id=pid)
+    st.download_button(
+        label="📥 Export dose history (CSV)",
+        data=csv_bytes,
+        file_name=f"dose_history_patient_{pid}.csv",
+        mime="text/csv",
+    )
 
 elif page == "Today's reminders":
     pid = pick_patient()
     st.header("Today's reminders")
     sched = reminders.todays_schedule(con, pid)
     st.metric("Adherence today", f"{reminders.adherence_percent(sched)}%")
+    sched = risk.schedule_with_risk(con, pid, datetime.now(), risk_model(), sched)
     for d in sched:
         c1, c2 = st.columns([4, 1])
-        c1.write(f"**{d['time']}**  {d['name']} {d['dose']} {d['food']}  - _{d['status']}_")
+        flag = "  :warning: **high risk of missing, set an extra reminder**" if d["high_risk"] else ""
+        c1.write(f"**{d['time']}**  {d['name']} {d['dose']} {d['food']}  - _{d['status']}_{flag}")
         if d["status"] != "taken" and c2.button("Taken", key=f"{d['med_id']}{d['time']}"):
             db.mark_taken(con, d["med_id"], datetime.now().date().isoformat(), d["time"])
             st.rerun()
@@ -118,3 +145,6 @@ elif page == "Family view":
                        else "Nothing to report, or no family email on file.")
     elif code:
         st.error("No patient found for that code.")
+
+st.markdown("---")
+st.caption("SwasthSaathi organises your records and reminders. It does not give medical advice.")

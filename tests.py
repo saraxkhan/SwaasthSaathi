@@ -1,7 +1,8 @@
 """Unit tests for SwasthSaathi. Run: python tests.py"""
 import os, tempfile, unittest
 from datetime import datetime
-import db, reminders, notifier
+import db, reminders, notifier, risk, numpy as np
+import ner_tagger as nt, synth
 from extractor import clean_line
 from extractor import parse_prescription, correct_name, parse_times, parse_duration, scan_prescription
 from make_sample import make, LINES
@@ -94,6 +95,105 @@ class EnhancementTests(unittest.TestCase):
         self.assertIn("not medical advice", open(out).read())
     def test_notifier_silent_when_nothing_to_report(self):
         self.assertEqual(notifier.notify_family(self.con, self.pid, datetime(2026, 11, 12, 6, 0), True, os.devnull), [])
+
+class TaggerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tagger = nt.Tagger(True).fit(nt.make_dataset(600, synth.TRAIN_MEDS, 5))
+    def test_tokenizer_keeps_frequency_together(self):
+        self.assertIn("1-0-1", nt.tokenize("Tab Metformin 500 mg 1-0-1"))
+        self.assertEqual(nt.tokenize("500mg"), ["500", "mg"])
+    def test_extract_fields_from_gold_labels(self):
+        toks = ["Tab", "Nebivolol", "5", "mg", "1-0-1", "after", "food", "x", "30", "days"]
+        labs = ["FORM", "DRUG", "DOSE", "DOSE", "FREQ", "FOOD", "FOOD", "DUR", "DUR", "DUR"]
+        f = nt.extract_fields(toks, labs)
+        self.assertEqual((f["drug"], f["dose"], f["duration_days"]), ("Nebivolol", "5 mg", 30))
+        self.assertEqual(f["times"], ["08:00", "21:00"])
+    def test_tagger_finds_unseen_drug(self):
+        meds = nt.parse_medicines("3. Tab Dapagliflozin 10 mg OD x 15 days", self.tagger)
+        self.assertEqual(len(meds), 1)
+        self.assertEqual(meds[0]["dose"], "10 mg")
+    def test_tagger_ignores_clinic_line(self):
+        self.assertEqual(nt.parse_medicines("Clinic: City Care, 12 Hazratganj, Lucknow", self.tagger), [])
+    def test_scan_accepts_custom_parser(self):
+        res = scan_prescription(make(os.path.join(tempfile.gettempdir(), "rx_ner.png")),
+                                medicine_parser=lambda text: nt.parse_medicines(text, self.tagger))
+        self.assertGreaterEqual(len(res["medicines"]), 3)
+
+class RiskTests(unittest.TestCase):
+    def test_features_use_only_past_doses(self):
+        day = 740000
+        h = [{"day": day, "time": "08:00", "taken": False, "n_day": 2, "idx": 0},
+             {"day": day, "time": "20:00", "taken": True, "n_day": 2, "idx": 1},
+             {"day": day + 1, "time": "08:00", "taken": True, "n_day": 2, "idx": 0}]
+        before = risk.make_features(h, 2)
+        f = dict(zip(risk.FEATURES, before))
+        self.assertEqual(f["last_missed"], 0)
+        self.assertEqual(f["n_prior"], 2)
+        h[2]["taken"] = False  # the outcome being predicted must not leak into its own features
+        self.assertEqual(risk.make_features(h, 2), before)
+    def test_miss_streak(self):
+        h = [{"day": 740000, "time": t, "taken": False, "n_day": 3, "idx": i} for i, t in enumerate(["08:00", "14:00", "20:00"])]
+        h.append({"day": 740001, "time": "08:00", "taken": True, "n_day": 3, "idx": 0})
+        self.assertEqual(dict(zip(risk.FEATURES, risk.make_features(h, 3)))["miss_streak"], 3)
+    def test_simulation_reproducible_and_plausible(self):
+        a = risk.simulate_patient(__import__("random").Random(3)); b = risk.simulate_patient(__import__("random").Random(3))
+        self.assertEqual(a, b)
+        X, y, _ = risk.make_data(60, 40, seed=2)
+        self.assertTrue(0.1 < y.mean() < 0.45)
+    def test_model_beats_chance_on_new_patients(self):
+        from sklearn.metrics import roc_auc_score
+        X, y, pid = risk.make_data(150, 50, seed=4)
+        tr = pid < 100
+        m = risk.train_model(X[tr], y[tr])
+        self.assertGreater(roc_auc_score(y[~tr], m.predict_proba(X[~tr])[:, 1]), 0.55)
+    def test_schedule_with_risk_adds_fields(self):
+        con = db.connect(":memory:")
+        pid = db.add_patient(con, "Ramesh Kumar", 62, "RK62")
+        db.save_prescription(con, pid, parse_prescription(TEXT), start="2026-11-01")
+        now = datetime(2026, 11, 14, 9, 0)
+        X, y, _ = risk.make_data(40, 40, seed=1)
+        out = risk.schedule_with_risk(con, pid, now, risk.train_model(X, y), reminders.todays_schedule(con, pid, now))
+        self.assertTrue(out and all("risk" in d and 0 <= d["risk"] <= 1 for d in out))
+
+class ExportDoseLogTests(unittest.TestCase):
+    """Tests for exporting real dose_log history to CSV."""
+    def setUp(self):
+        self.con = db.connect(":memory:")
+        self.pid = db.add_patient(self.con, "Ramesh Kumar", 62, "RK62")
+        rx_id = db.save_prescription(self.con, self.pid, parse_prescription(TEXT), image_path="sample.png", start="2026-11-12")
+        meds = self.con.execute("SELECT med_id FROM medicines WHERE rx_id=?", (rx_id,)).fetchall()
+        self.med_id = meds[0]["med_id"]
+        db.mark_taken(self.con, self.med_id, "2026-11-14", "08:00")
+
+    def test_export_csv_headers_and_data(self):
+        csv_str = db.export_dose_log_csv(self.con, patient_id=self.pid)
+        lines = csv_str.strip().split("\n")
+        self.assertGreaterEqual(len(lines), 2)
+        headers = lines[0].split(",")
+        self.assertIn("patient_name", headers)
+        self.assertIn("medicine_name", headers)
+        self.assertIn("dose_time", headers)
+        self.assertIn("taken", headers)
+        self.assertIn("Ramesh Kumar", lines[1])
+        self.assertIn("08:00", lines[1])
+
+    def test_export_csv_file_write(self):
+        out = os.path.join(tempfile.gettempdir(), "test_dose_log.csv")
+        if os.path.exists(out): os.remove(out)
+        db.export_dose_log_csv(self.con, path=out)
+        self.assertTrue(os.path.exists(out))
+        with open(out, encoding="utf-8") as f:
+            content = f.read()
+        self.assertIn("patient_name", content)
+        self.assertIn("Ramesh Kumar", content)
+        os.remove(out)
+
+    def test_export_csv_empty_when_no_logs(self):
+        con_empty = db.connect(":memory:")
+        csv_str = db.export_dose_log_csv(con_empty)
+        lines = csv_str.strip().split("\n")
+        self.assertEqual(len(lines), 1)  # only header
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

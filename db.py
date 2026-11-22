@@ -97,3 +97,58 @@ def taken_set(con, patient_id, day):
         " JOIN prescriptions r ON m.rx_id=r.rx_id"
         " WHERE r.patient_id=? AND l.dose_date=? AND l.taken=1", (patient_id, day)).fetchall()
     return {(r["med_id"], r["dose_time"]) for r in rows}
+
+
+def taken_all(con, patient_id):
+    """Every confirmed dose of a patient as a set of (med_id, dose_date, dose_time)."""
+    rows = con.execute(
+        "SELECT l.med_id, l.dose_date, l.dose_time FROM dose_log l JOIN medicines m ON l.med_id=m.med_id"
+        " JOIN prescriptions r ON m.rx_id=r.rx_id WHERE r.patient_id=? AND l.taken=1", (patient_id,)).fetchall()
+    return {(r["med_id"], r["dose_date"], r["dose_time"]) for r in rows}
+
+
+def export_dose_log_csv(con, path=None, patient_id=None) -> str:
+    """Export dose_log history joined with medicines and patient info to CSV format.
+
+    If path is given, writes to that file path.
+    Returns the CSV content as a string.
+    """
+    import csv, io
+    query = """
+    SELECT 
+        p.patient_id, p.name AS patient_name, p.age, p.family_code,
+        r.rx_id, r.doctor, r.rx_date,
+        m.med_id, m.name AS medicine_name, m.dose, m.times, m.food,
+        m.duration_days, m.start_date,
+        l.log_id, l.dose_date, l.dose_time, l.taken, l.taken_at
+    FROM dose_log l
+    JOIN medicines m ON l.med_id = m.med_id
+    JOIN prescriptions r ON m.rx_id = r.rx_id
+    JOIN patients p ON r.patient_id = p.patient_id
+    """
+    params = ()
+    if patient_id is not None:
+        query += " WHERE p.patient_id = ?"
+        params = (patient_id,)
+    query += " ORDER BY l.dose_date DESC, l.dose_time DESC, l.log_id DESC"
+
+    rows = con.execute(query, params).fetchall()
+
+    fieldnames = [
+        "patient_id", "patient_name", "age", "family_code",
+        "rx_id", "doctor", "rx_date",
+        "med_id", "medicine_name", "dose", "times", "food",
+        "duration_days", "start_date",
+        "log_id", "dose_date", "dose_time", "taken", "taken_at"
+    ]
+    out = io.StringIO()
+    writer = csv.DictWriter(out, fieldnames=fieldnames, lineterminator="\n")
+    writer.writeheader()
+    for r in rows:
+        writer.writerow({k: r[k] for k in fieldnames})
+
+    content = out.getvalue()
+    if path:
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(content)
+    return content

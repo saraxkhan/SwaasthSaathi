@@ -1,11 +1,11 @@
 {
- "true_medicines": 151,
- "found": 105,
+ "true_medicines": 162,
+ "found": 103,
  "false_positives": 2,
  "precision": 0.981,
- "recall": 0.695,
- "f1": 0.814,
- "dose_accuracy": 0.962,
- "timing_accuracy": 0.952,
- "duration_accuracy": 0.952
+ "recall": 0.636,
+ "f1": 0.772,
+ "dose_accuracy": 0.893,
+ "timing_accuracy": 0.854,
+ "duration_accuracy": 0.883
 }

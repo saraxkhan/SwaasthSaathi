@@ -1,0 +1,30 @@
+# Databases
+*.db
+
+# Logs
+outbox.log
+
+# Real patient data (never commit)
+real_rx/
+
+# Uploaded files
+uploads/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# Evaluation output (regenerable)
+eval_synth/
+distilbert_out/
+
+# IDE
+.vscode/
+.idea/
+

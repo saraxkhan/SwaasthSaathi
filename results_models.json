@@ -1,36 +1,114 @@
 {
  "line_level": {
   "rule": {
-   "precision": 1.0,
-   "recall": 0.709,
-   "f1": 0.829
+   "precision": 0.99,
+   "recall": 0.68,
+   "f1": 0.806
   },
   "ml": {
-   "precision": 1.0,
+   "precision": 0.962,
    "recall": 1.0,
-   "f1": 1.0
+   "f1": 0.981
   }
  },
  "field_rule": {
-  "true_medicines": 151,
-  "found": 105,
+  "true_medicines": 162,
+  "found": 103,
   "false_positives": 2,
   "precision": 0.981,
-  "recall": 0.695,
-  "f1": 0.814,
-  "dose_accuracy": 0.962,
-  "timing_accuracy": 0.952,
-  "duration_accuracy": 0.952
+  "recall": 0.636,
+  "f1": 0.772,
+  "dose_accuracy": 0.893,
+  "timing_accuracy": 0.854,
+  "duration_accuracy": 0.883
  },
  "field_hybrid": {
-  "true_medicines": 151,
-  "found": 126,
+  "true_medicines": 162,
+  "found": 120,
   "false_positives": 8,
-  "precision": 0.94,
-  "recall": 0.834,
-  "f1": 0.884,
-  "dose_accuracy": 0.96,
-  "timing_accuracy": 0.952,
-  "duration_accuracy": 0.921
+  "precision": 0.938,
+  "recall": 0.741,
+  "f1": 0.828,
+  "dose_accuracy": 0.908,
+  "timing_accuracy": 0.867,
+  "duration_accuracy": 0.892
+ },
+ "field_tagger_independent": {
+  "true_medicines": 162,
+  "found": 131,
+  "false_positives": 6,
+  "precision": 0.956,
+  "recall": 0.809,
+  "f1": 0.876,
+  "dose_accuracy": 0.908,
+  "timing_accuracy": 0.855,
+  "duration_accuracy": 0.893
+ },
+ "field_tagger_memm": {
+  "true_medicines": 162,
+  "found": 138,
+  "false_positives": 7,
+  "precision": 0.952,
+  "recall": 0.852,
+  "f1": 0.899,
+  "dose_accuracy": 0.862,
+  "timing_accuracy": 0.848,
+  "duration_accuracy": 0.899
+ },
+ "token_level_memm": {
+  "O": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "FORM": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "DRUG": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "DOSE": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "FREQ": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "FOOD": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "DUR": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "macro_f1_entities": 1.0
+ },
+ "token_level_independent_macro_f1": 1.0,
+ "ablation_no_word_dropout": {
+  "true_medicines": 162,
+  "found": 139,
+  "false_positives": 7,
+  "precision": 0.952,
+  "recall": 0.858,
+  "f1": 0.903,
+  "dose_accuracy": 0.863,
+  "timing_accuracy": 0.849,
+  "duration_accuracy": 0.899
+ },
+ "learning_curve_f1": {
+  "100": 0.913,
+  "400": 0.916,
+  "1500": 0.913,
+  "4000": 0.892
  }
 }
