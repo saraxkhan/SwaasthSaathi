@@ -3,8 +3,9 @@
 .env
 .env.local
 
-# Logs
+# Logs & Backups
 outbox.log
+backups/
 
 # Real patient data (never commit)
 real_rx/

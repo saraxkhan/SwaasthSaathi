@@ -1,0 +1,13 @@
+# SwasthSaathi `v1.0.0` Release Notes
+
+SwasthSaathi `v1.0.0` upgrades the college mini-project from a local Streamlit prototype into a mobile-first **Progressive Web App (PWA)** backed by a **FastAPI** API while preserving all original Python extraction, NER, reminder, and missed-dose risk modules (`extractor.py`, `line_classifier.py`, `ner_tagger.py`, `risk.py`, `reminders.py`, `notifier.py`, `db.py`).
+
+> **Disclaimer:** SwasthSaathi organises your records and reminders. It does not give medical advice. Confirm with your doctor or pharmacist.
+
+## What's New in `v1.0.0`
+- **FastAPI Backend (`backend/`):** SQLAlchemy 2 + Alembic schema, legacy SQLite migration helper (`scripts/migrate_legacy_db.py`), non-blocking missed-dose risk model warmup, structured JSON request logging without PHI, `/api/v1/health` & `/api/v1/ready`, and optional PHI-scrubbed Sentry support.
+- **Auth, CareLink RBAC & DPDP Privacy:** Argon2id passwords, HttpOnly JWT cookies + refresh rotation, CSRF double-submit protection, OTP login scaffold, 24h single-use family invite links & QR codes, privacy toggle (`share_medicine_names`), full JSON/CSV/PDF export, and permanent cascade account deletion.
+- **React 18 + Vite PWA (`web/`):** Installable manifest & icons, Workbox service worker (`sw.ts`) with offline cache and Web Push actions (`Taken` / `Snooze 10 min`), IndexedDB offline dose queue with automatic reconnect sync, dark mode, high-contrast theme, text scaling, elder-friendly larger targets, and 100% EN/HI i18n parity (`156` keys).
+- **Camera Capture & Human-in-the-Loop Scan Review:** Client-side rotate/contrast/crop & blur warning (`imagePrep.ts`), bounding-box token highlights, live catalog autocomplete (`432` medicines in `data/medicines.json`), duplicate active ingredient notice, Hindi timing/numeral parsing, and mandatory user confirmation before saving.
+- **Reminders, Insights, Vitals & Vault:** APScheduler escalation (`0m` / `+15m` due nudge / `+60m` caregiver alert), quiet hours, `.ics` calendar export, WhatsApp caregiver summary, adherence heatmap & streaks, missed-dose risk insights, vitals logging (`BP`, `Blood sugar`, `Weight`), document vault, and printable doctor-visit PDF summary.
+- **DevOps & Docs:** Multi-stage Dockerfiles + `docker-compose.yml`, Nginx service worker cache headers, Render + Vercel deployment configs, nightly gzipped backup script (`scripts/backup_db.py`), GitHub Actions workflow (`.github/workflows/ci.yml`), Playwright mobile E2E test, and full documentation (`README.md`, `ARCHITECTURE.md`, `API.md`, `PRIVACY.md`, `SECURITY.md`, `EVALUATION.md`, `DATA_SOURCES.md`, `CONTRIBUTING.md`).

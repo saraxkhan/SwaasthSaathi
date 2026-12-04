@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: swasthsaathi
+      POSTGRES_USER: swasth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-swasth_dev_pw}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U swasth -d swasthsaathi"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENV: production
+      DATABASE_URL: postgresql+psycopg://swasth:${POSTGRES_PASSWORD:-swasth_dev_pw}@postgres:5432/swasthsaathi
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-32chars-minimum}
+      FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:-}
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      UPLOAD_DIR: /app/uploads
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+    volumes:
+      - uploads:/app/uploads
+    ports:
+      - "8000:8000"
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "-m", "app.workers.run_worker"]
+    environment:
+      ENV: worker
+      DATABASE_URL: postgresql+psycopg://swasth:${POSTGRES_PASSWORD:-swasth_dev_pw}@postgres:5432/swasthsaathi
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-32chars-minimum}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      SS_SMTP_HOST: ${SS_SMTP_HOST:-}
+      SS_SMTP_USER: ${SS_SMTP_USER:-}
+      SS_SMTP_PASS: ${SS_SMTP_PASS:-}
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
+  uploads:

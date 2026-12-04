@@ -2,6 +2,7 @@
 import csv
 import io
 import json
+import threading
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from typing import Any
@@ -14,10 +15,51 @@ from sqlalchemy.orm import Session
 from app.core import extractor, risk
 from app.models import Appointment, DoseEvent, Medicine, Patient, Prescription, Vital
 
+_RISK_LOCK = threading.Lock()
+_RISK_MODEL: Any = None
+_RISK_WARMING = False
+
+
+def _warm_risk_worker() -> None:
+    global _RISK_MODEL, _RISK_WARMING
+    try:
+        model = risk.train_default()
+        with _RISK_LOCK:
+            _RISK_MODEL = model
+    finally:
+        with _RISK_LOCK:
+            _RISK_WARMING = False
+
+
+def warm_risk_model_async() -> None:
+    """Start training the missed-dose risk model in a background thread once."""
+    global _RISK_WARMING
+    with _RISK_LOCK:
+        if _RISK_MODEL is not None or _RISK_WARMING:
+            return
+        _RISK_WARMING = True
+    threading.Thread(target=_warm_risk_worker, name="risk-model-warmup", daemon=True).start()
+
+
+def get_risk_model_if_ready() -> Any:
+    """Return the cached risk model without blocking HTTP requests; warm in background if needed."""
+    with _RISK_LOCK:
+        if _RISK_MODEL is not None:
+            return _RISK_MODEL
+    warm_risk_model_async()
+    return None
+
 
 @lru_cache(maxsize=1)
 def get_risk_model():
-    return risk.train_default()
+    global _RISK_MODEL
+    with _RISK_LOCK:
+        if _RISK_MODEL is not None:
+            return _RISK_MODEL
+    model = risk.train_default()
+    with _RISK_LOCK:
+        _RISK_MODEL = model
+    return model
 
 
 def patient_now(patient: Patient, now_override: datetime | None = None) -> datetime:
@@ -148,15 +190,16 @@ def get_today_schedule(
 
     risk_by_time: dict[str, float] = {}
     if include_risk and events:
-        hist = build_risk_history_from_events(db, patient, now)
-        pos = {(h["day"], h["time"]): i for i, h in enumerate(hist)}
-        model = get_risk_model()
-        today_ord = now.date().toordinal()
-        for ev in events:
-            i = pos.get((today_ord, ev.scheduled_time))
-            if i is not None and ev.scheduled_time not in risk_by_time:
-                feat = np.array([risk.make_features(hist, i)], float)
-                risk_by_time[ev.scheduled_time] = round(float(model.predict_proba(feat)[0, 1]), 3)
+        model = get_risk_model_if_ready()
+        if model is not None:
+            hist = build_risk_history_from_events(db, patient, now)
+            pos = {(h["day"], h["time"]): i for i, h in enumerate(hist)}
+            today_ord = now.date().toordinal()
+            for ev in events:
+                i = pos.get((today_ord, ev.scheduled_time))
+                if i is not None and ev.scheduled_time not in risk_by_time:
+                    feat = np.array([risk.make_features(hist, i)], float)
+                    risk_by_time[ev.scheduled_time] = round(float(model.predict_proba(feat)[0, 1]), 3)
 
     doses = []
     for ev in events:
@@ -213,10 +256,15 @@ def apply_dose_action(
         if existing and existing.id == event.id:
             return event
 
-    ts = acted_at or datetime.now(timezone.utc).replace(tzinfo=None)
+    if acted_at is not None:
+        ts = acted_at.astimezone(timezone.utc).replace(tzinfo=None) if acted_at.tzinfo else acted_at
+    else:
+        ts = datetime.now(timezone.utc).replace(tzinfo=None)
     if action == "take":
-        if event.status == "taken" and event.acted_at and event.acted_at <= ts:
-            return event
+        if event.status == "taken" and event.acted_at:
+            ev_ts = event.acted_at.replace(tzinfo=None) if event.acted_at.tzinfo else event.acted_at
+            if ev_ts <= ts:
+                return event
         event.status = "taken"
         event.acted_at = ts
         event.skip_reason = None

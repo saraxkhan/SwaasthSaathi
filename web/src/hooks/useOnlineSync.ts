@@ -34,16 +34,24 @@ export function useOnlineSync() {
 
   useEffect(() => {
     refreshQueueCount();
+    if (typeof navigator !== "undefined" && navigator.onLine) {
+      syncNow();
+    }
     const onOnline = () => {
       setOnline(true);
       syncNow();
     };
     const onOffline = () => setOnline(false);
+    const onQueueChanged = () => {
+      refreshQueueCount();
+    };
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
+    window.addEventListener("ss-queue-changed", onQueueChanged);
     return () => {
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
+      window.removeEventListener("ss-queue-changed", onQueueChanged);
     };
   }, []);
 

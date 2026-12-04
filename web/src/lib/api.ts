@@ -56,6 +56,7 @@ export async function flushOfflineDoseQueue(): Promise<number> {
         })
       });
       await removeQueuedDoseAction(item.id);
+      if (typeof window !== "undefined") window.dispatchEvent(new Event("ss-queue-changed"));
       synced += 1;
     } catch {
       // keep queued until next online sync
@@ -85,6 +86,7 @@ export async function sendDoseAction(
       actedAt,
       clientEventId
     });
+    if (typeof window !== "undefined") window.dispatchEvent(new Event("ss-queue-changed"));
     return { offlineQueued: true };
   }
 
@@ -110,6 +112,7 @@ export async function sendDoseAction(
         actedAt,
         clientEventId
       });
+      if (typeof window !== "undefined") window.dispatchEvent(new Event("ss-queue-changed"));
       return { offlineQueued: true };
     }
     throw err;

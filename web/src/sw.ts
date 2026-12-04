@@ -3,7 +3,7 @@ import { clientsClaim } from "workbox-core";
 import { ExpirationPlugin } from "workbox-expiration";
 import { precacheAndRoute, cleanupOutdatedCaches } from "workbox-precaching";
 import { registerRoute } from "workbox-routing";
-import { CacheFirst, NetworkFirst, NetworkOnly, StaleWhileRevalidate } from "workbox-strategies";
+import { CacheFirst, NetworkFirst, NetworkOnly } from "workbox-strategies";
 
 declare let self: ServiceWorkerGlobalScope;
 
@@ -23,7 +23,7 @@ registerRoute(
   new NetworkOnly()
 );
 
-// Patient schedule & prescriptions: StaleWhileRevalidate for instant offline viewing
+// Patient schedule & prescriptions: NetworkFirst so online syncs never show stale data, with offline fallback
 registerRoute(
   ({ url, request }) =>
     request.method === "GET" &&
@@ -31,8 +31,9 @@ registerRoute(
       url.pathname.includes("/prescriptions") ||
       url.pathname.includes("/refills") ||
       url.pathname.includes("/adherence")),
-  new StaleWhileRevalidate({
+  new NetworkFirst({
     cacheName: "ss-api-clinical",
+    networkTimeoutSeconds: 3,
     plugins: [new ExpirationPlugin({ maxEntries: 50, maxAgeSeconds: 7 * 24 * 3600 })]
   })
 );
