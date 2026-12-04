@@ -7,7 +7,7 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app import __version__
-from app.api import auth, doses, family, health, me, patients, push, scans
+from app.api import auth, doses, family, health, me, patients, push, scans, vitals
 from app.auth.security import limiter
 from app.config import get_settings
 from app.database import init_db
@@ -71,6 +71,7 @@ def create_app() -> FastAPI:
     application.include_router(doses.router, prefix=prefix)
     application.include_router(family.router, prefix=prefix)
     application.include_router(push.router, prefix=prefix)
+    application.include_router(vitals.router, prefix=prefix)
     application.include_router(me.router, prefix=prefix)
 
     return application

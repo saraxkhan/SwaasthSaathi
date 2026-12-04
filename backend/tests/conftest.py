@@ -62,6 +62,9 @@ def isolated_db(monkeypatch):
             finally:
                 db.close()
 
+        from app.auth.security import limiter
+
+        limiter.reset()
         app = create_app()
         app.dependency_overrides[get_db] = override_get_db
         yield app, TestingSession, upload_dir

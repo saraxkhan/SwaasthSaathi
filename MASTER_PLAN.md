@@ -230,11 +230,11 @@ Legend: ☐ = to do. Each phase ends with a **Phase gate** (must pass before mov
 - [x] **Emergency card:** patient-editable card (name, age, blood group, allergies, current medicines auto-filled, emergency contacts) with a shareable QR and a lock-screen-friendly view. Data stays user-entered; label "self-reported".
 
 ### Phase 8 — Health records extras (non-diagnostic)
-- ☐ Vitals log: blood pressure, blood sugar (fasting/post-meal), weight, SpO₂ — manual entry, charts over time, CSV export. Show values and trends only; **no interpretation, no "normal/abnormal" verdicts, no advice**. Optional doctor-set target ranges the *user* enters themselves.
-- ☐ Document vault: attach lab reports / discharge summaries (image/PDF) to the timeline; client-side compression; stored privately.
-- ☐ **Doctor-visit PDF report:** one-tap summary (current medicines, adherence last 30 days, vitals chart, missed-dose list, notes) generated server-side, shareable. Include disclaimer and generation date.
-- ☐ Duplicate-ingredient notice (e.g. two entries containing the same generic) shown as a neutral "These two entries may contain the same ingredient — check with your pharmacist." No interaction/dose advice.
-- ☐ Full data export (JSON + CSV + PDF) and delete-everything flow (with typed confirmation).
+- [x] Vitals log: blood pressure, blood sugar (fasting/post-meal), weight, SpO₂ — manual entry, charts over time, CSV export. Show values and trends only; **no interpretation, no "normal/abnormal" verdicts, no advice**. Optional doctor-set target ranges the *user* enters themselves.
+- [x] Document vault: attach lab reports / discharge summaries (image/PDF) to the timeline; client-side compression; stored privately.
+- [x] **Doctor-visit PDF report:** one-tap summary (current medicines, adherence last 30 days, vitals chart, missed-dose list, notes) generated server-side, shareable. Include disclaimer and generation date.
+- [x] Duplicate-ingredient notice (e.g. two entries containing the same generic) shown as a neutral "These two entries may contain the same ingredient — check with your pharmacist." No interaction/dose advice.
+- [x] Full data export (JSON + CSV + PDF) and delete-everything flow (with typed confirmation).
 
 ### Phase 9 — UX polish, accessibility, i18n completeness
 - ☐ Onboarding (3 screens max): language → what it does & consent → add first patient / scan. Skip allowed.

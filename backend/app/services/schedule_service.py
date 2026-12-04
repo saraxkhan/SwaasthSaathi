@@ -12,7 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core import extractor, risk
-from app.models import Appointment, DoseEvent, Medicine, Patient, Prescription
+from app.models import Appointment, DoseEvent, Medicine, Patient, Prescription, Vital
 
 
 @lru_cache(maxsize=1)
@@ -544,8 +544,67 @@ def export_patient_pdf_bytes(db: Session, patient: Patient) -> bytes:
             c.showPage()
             y = height - 48
             c.setFont("Helvetica", 10)
-        c.drawString(60, y, f"- {m.name} {m.dose} | Times: {m.times_csv} | {m.food} | Duration: {m.duration_days or '-'} days")
+        c.drawString(
+            60,
+            y,
+            f"- {m.name} {m.dose} | Times: {m.times_csv} | {m.food} | Duration: {m.duration_days or '-'} days",
+        )
         y -= 15
+
+    # Missed doses (last 30 days)
+    y -= 10
+    if y < 90:
+        c.showPage()
+        y = height - 48
+    c.setFont("Helvetica-Bold", 12)
+    c.drawString(48, y, "Recent Missed Doses (last 30 days):")
+    y -= 16
+    c.setFont("Helvetica", 10)
+    missed_rows = db.execute(
+        select(DoseEvent, Medicine)
+        .join(Medicine, DoseEvent.medicine_id == Medicine.id)
+        .where(DoseEvent.patient_id == patient.id, DoseEvent.status == "missed")
+        .order_by(DoseEvent.scheduled_date.desc(), DoseEvent.scheduled_time.desc())
+        .limit(12)
+    ).all()
+    if not missed_rows:
+        c.drawString(60, y, "None recorded.")
+        y -= 15
+    for ev, med in missed_rows:
+        if y < 72:
+            c.showPage()
+            y = height - 48
+            c.setFont("Helvetica", 10)
+        c.drawString(60, y, f"- {ev.scheduled_date} {ev.scheduled_time}: {med.name} {med.dose}")
+        y -= 14
+
+    # Recent Vitals (self-entered, non-diagnostic)
+    y -= 10
+    if y < 90:
+        c.showPage()
+        y = height - 48
+    c.setFont("Helvetica-Bold", 12)
+    c.drawString(48, y, "Recent Self-Entered Vitals (non-diagnostic):")
+    y -= 16
+    c.setFont("Helvetica", 10)
+    vitals = db.scalars(
+        select(Vital).where(Vital.patient_id == patient.id).order_by(Vital.recorded_at.desc()).limit(10)
+    ).all()
+    if not vitals:
+        c.drawString(60, y, "No vitals logged.")
+        y -= 15
+    for v in vitals:
+        if y < 72:
+            c.showPage()
+            y = height - 48
+            c.setFont("Helvetica", 10)
+        val_str = f"{v.value_primary:g}" + (f"/{v.value_secondary:g}" if v.value_secondary is not None else "")
+        c.drawString(
+            60,
+            y,
+            f"- {v.recorded_at.strftime('%Y-%m-%d %H:%M')} | {v.vital_type}: {val_str} {v.unit} {v.context}",
+        )
+        y -= 14
 
     c.save()
     return buf.getvalue()

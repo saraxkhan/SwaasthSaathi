@@ -344,6 +344,27 @@ def get_followups(
     return [FollowupAlertOut(**f) for f in followups]
 
 
+@router.get("/patients/{patient_id}/duplicates")
+def get_duplicate_ingredients(
+    patient_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Neutral notice when >=2 active medicines share the same generic ingredient."""
+    from app.services import medicine_catalog
+
+    p, _ = require_patient_access(patient_id, user, db)
+    meds = db.scalars(
+        select(Medicine)
+        .join(Prescription, Medicine.prescription_id == Prescription.id)
+        .where(Prescription.patient_id == p.id, Medicine.paused.is_(False))
+    ).all()
+    warnings = medicine_catalog.find_duplicate_ingredients(
+        [{"name": m.name, "generic_name": m.generic_name} for m in meds]
+    )
+    return {"warnings": warnings}
+
+
 class AppointmentIn(BaseModel):
     doctor: str
     due_on: str

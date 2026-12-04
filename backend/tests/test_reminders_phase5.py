@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from app.models import CareLink, DoseEvent, Medicine, Patient, Prescription, PushSubscription, Reminder, User
 from app.services import schedule_service
-from app.workers.scheduler import run_nightly_missed_job, run_reminder_tick
+from app.workers.scheduler import run_caregiver_digest, run_nightly_missed_job, run_reminder_tick
 
 
 def test_scheduler_escalation_quiet_hours_and_nightly_missed(isolated_db):
@@ -60,6 +60,10 @@ def test_scheduler_escalation_quiet_hours_and_nightly_missed(isolated_db):
         db.commit()
         c_quiet = run_reminder_tick(db, now_utc=t0 + timedelta(minutes=65))
         assert c_quiet == {"level_0": 0, "level_1": 0, "level_2_caregiver": 0}
+
+        # Daily and weekly caregiver digest
+        assert run_caregiver_digest(db, period="daily", now_utc=t0 + timedelta(hours=12)) == 1
+        assert run_caregiver_digest(db, period="weekly", now_utc=t0 + timedelta(hours=12)) == 1
 
         # Nightly missed job marks yesterday's unconfirmed slot as missed
         marked = run_nightly_missed_job(db, now_utc=datetime(2026, 11, 15, 0, 10, tzinfo=timezone.utc))
