@@ -1,10 +1,12 @@
-"""Prescription scan upload, threadpool OCR, status polling, and human-in-the-loop confirm."""
+"""Prescription scan upload, threadpool OCR, re-parse, image serve, and human-in-the-loop confirm."""
 import asyncio
 import json
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Response, UploadFile, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth.deps import get_current_user, require_patient_access
@@ -14,12 +16,12 @@ from app.database import SessionLocal, get_db
 from app.models import Medicine, Prescription, ScanJob, User
 from app.schemas import ConfirmScanIn, MedicineDraft, PrescriptionOut, ScanJobOut
 from app.schemas.schemas import MedicineOut
-from app.services import ocr_service, schedule_service
+from app.services import medicine_catalog, ocr_service, schedule_service
 
 router = APIRouter(tags=["scans"])
 
 
-def _run_job_sync(job_id: str, slot_times: dict | None) -> None:
+def _run_job_sync(job_id: str, slot_times: dict | None, ai_consent: bool = False) -> None:
     db = SessionLocal()
     try:
         job = db.get(ScanJob, job_id)
@@ -27,7 +29,9 @@ def _run_job_sync(job_id: str, slot_times: dict | None) -> None:
             return
         job.status = "processing"
         db.commit()
-        res = ocr_service.run_ocr_pipeline(job.image_path, mode=job.mode, slot_times=slot_times)
+        res = ocr_service.run_ocr_pipeline(
+            job.image_path, mode=job.mode, slot_times=slot_times, ai_consent=ai_consent
+        )
         job.raw_text = encrypt_sensitive(res["raw_text"])
         job.word_boxes_json = json.dumps(res["word_boxes"])
         job.draft_json = json.dumps(
@@ -36,7 +40,8 @@ def _run_job_sync(job_id: str, slot_times: dict | None) -> None:
                 "rx_date": res["rx_date"],
                 "followup_days": res["followup_days"],
                 "medicines": res["medicines"],
-                "ai_suggested": False,
+                "duplicate_warnings": res["duplicate_warnings"],
+                "ai_suggested": res["ai_suggested"],
             }
         )
         job.status = "ready"
@@ -94,14 +99,16 @@ def _job_to_out(job: ScanJob) -> ScanJobOut:
 async def upload_scan(
     request: Request,
     patient_id: int = Form(...),
-    mode: str = Form("rules"),
+    mode: str = Form("auto"),
+    ai_consent: bool = Form(False),
     async_ocr: bool = Form(False),
     file: UploadFile = File(...),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     patient, _link = require_patient_access(patient_id, user, db, allowed_roles=("owner",))
-    if mode not in ("rules", "hybrid", "ner"):
+    chosen_mode = ocr_service.default_extraction_mode() if mode == "auto" else mode
+    if chosen_mode not in ("rules", "hybrid", "ner"):
         raise HTTPException(status_code=400, detail="Invalid extraction mode")
     data = await file.read()
     try:
@@ -115,7 +122,7 @@ async def upload_scan(
         patient_id=patient.id,
         user_id=user.id,
         status="pending",
-        mode=mode,
+        mode=chosen_mode,
         image_path=stored_path,
     )
     db.add(job)
@@ -123,9 +130,9 @@ async def upload_scan(
 
     slot_times = ocr_service.parse_slot_times(patient.slot_times_json)
     if async_ocr:
-        asyncio.get_running_loop().run_in_executor(None, _run_job_sync, job_id, slot_times)
+        asyncio.get_running_loop().run_in_executor(None, _run_job_sync, job_id, slot_times, ai_consent)
     else:
-        await asyncio.to_thread(_run_job_sync, job_id, slot_times)
+        await asyncio.to_thread(_run_job_sync, job_id, slot_times, ai_consent)
 
     db.expire_all()
     fresh = db.get(ScanJob, job_id)
@@ -144,6 +151,61 @@ def get_scan(
         raise HTTPException(status_code=404, detail="Scan job not found")
     require_patient_access(job.patient_id, user, db)
     return _job_to_out(job)
+
+
+@router.get("/scans/{scan_id}/image")
+def get_scan_image(
+    scan_id: str,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    job = db.get(ScanJob, scan_id)
+    if not job or not job.image_path or not Path(job.image_path).exists():
+        raise HTTPException(status_code=404, detail="Scan image not available")
+    require_patient_access(job.patient_id, user, db)
+    return Response(content=Path(job.image_path).read_bytes(), media_type="image/png")
+
+
+@router.post("/scans/{scan_id}/reparse", response_model=ScanJobOut)
+async def reparse_scan(
+    scan_id: str,
+    mode: str = Form("rules"),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    job = db.get(ScanJob, scan_id)
+    if not job or not job.image_path or not Path(job.image_path).exists():
+        raise HTTPException(status_code=404, detail="Stored scan image not found")
+    patient, _ = require_patient_access(job.patient_id, user, db, allowed_roles=("owner",))
+    if mode not in ("rules", "hybrid", "ner"):
+        raise HTTPException(status_code=400, detail="Invalid extraction mode")
+    job.mode = mode
+    db.commit()
+    slot_times = ocr_service.parse_slot_times(patient.slot_times_json)
+    await asyncio.to_thread(_run_job_sync, scan_id, slot_times, False)
+    db.expire_all()
+    fresh = db.get(ScanJob, scan_id)
+    assert fresh is not None
+    return _job_to_out(fresh)
+
+
+@router.get("/patients/{patient_id}/scans", response_model=list[ScanJobOut])
+def list_patient_scans(
+    patient_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    p, _ = require_patient_access(patient_id, user, db)
+    jobs = db.scalars(
+        select(ScanJob).where(ScanJob.patient_id == p.id).order_by(ScanJob.created_at.desc()).limit(20)
+    ).all()
+    return [_job_to_out(j) for j in jobs]
+
+
+@router.get("/medicines/catalog")
+def search_medicines_catalog(q: str = ""):
+    """Search 430+ Indian generics & brand mappings for autocomplete only (no medical advice)."""
+    return medicine_catalog.search_catalog(q, limit=25)
 
 
 @router.post("/scans/{scan_id}/confirm", response_model=PrescriptionOut, status_code=status.HTTP_201_CREATED)
@@ -181,10 +243,11 @@ def confirm_scan(
 
     out_meds: list[MedicineOut] = []
     for m in body.medicines:
+        generic = m.generic_name or medicine_catalog.resolve_generic(m.name)
         med = Medicine(
             prescription_id=rx.id,
             name=m.name.strip(),
-            generic_name=m.generic_name,
+            generic_name=generic,
             dose=m.dose.strip(),
             form=m.form.strip(),
             times_csv=",".join(t.strip() for t in m.times if t.strip()),

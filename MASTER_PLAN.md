@@ -78,7 +78,7 @@ Known issues the agent must verify and fix:
 - [x] **No "skipped" or "undo" for doses**; `mark_taken` is one-way. Add `skipped`, `undo`, and `snoozed`.
 - [x] **Auth is only a "family code"** — anyone who guesses it sees a patient's health data. Replace with real auth (Phase 2).
 - [x] `dose_log` only records taken doses; "missed" is inferred. Keep inference but also persist a nightly "missed" materialisation so history/risk training are accurate.
-- [ ] Only ~30 medicines in `KNOWN_MEDICINES`. Expand (Phase 4).
+- [x] Only ~30 medicines in `KNOWN_MEDICINES`. Expand (Phase 4).
 - [x] `README` says "32 tests" — recount and keep the number accurate.
 - [x] `requirements.txt` has no pinned versions. Pin them.
 - [x] `database` access is raw `sqlite3` with global connection per Streamlit run — add migrations (Alembic) and context-managed sessions for the API.
@@ -183,18 +183,18 @@ Legend: ☐ = to do. Each phase ends with a **Phase gate** (must pass before mov
 - **Gate:** `npm run build` passes; Lighthouse PWA audit passes ("installable"); app shell loads offline.
 
 ### Phase 4 — Scan & extraction experience (the hero feature)
-- ☐ **In-app camera capture** (`getUserMedia`, rear camera, tap-to-focus hint, grid overlay, torch toggle if supported) + gallery upload + drag-and-drop (desktop) + paste.
-- ☐ **Client-side image prep:** auto-rotate (EXIF), crop/perspective-correct UI (manual 4-corner), contrast boost, downscale to ≤ 2000 px before upload to save data.
-- ☐ Blur/glare/low-light detection with a friendly "Retake — photo is blurry" hint (Laplacian variance on canvas).
-- ☐ **Review & edit screen:** side-by-side original image (pinch-zoom) and editable medicine cards. Each card: name (with autocomplete), strength, dose form, timing chips (Morning / Afternoon / Evening / Night + custom time), food relation, duration, notes. Fields below confidence threshold show an amber "Please check" badge. Tapping a field highlights where it was read from the image (use Tesseract word boxes).
-- ☐ Add / remove / merge medicine rows manually. "Doesn't look like a medicine" per-line dismiss.
-- ☐ Choose extraction mode (Rules / Hybrid / NER) in an "Advanced" drawer; default = best-performing from `results_models.json`.
-- ☐ **Hindi / bilingual prescriptions:** enable `tesseract -l eng+hin`; extend `clean_line` for Devanagari digit mapping (०-९) and common Hindi timing words (सुबह, दोपहर, शाम, रात, खाने के बाद/पहले).
-- ☐ **Expand the drug dictionary** from ~30 → 300+ common Indian generics and top brand→generic mappings (e.g. Ecosprin→Aspirin, Glycomet→Metformin, Telma→Telmisartan, Pan→Pantoprazole, Dolo→Paracetamol). Store as `data/medicines.json` with `{generic, brands[], forms[], typical_strengths[]}`; use only for **spelling correction and autocomplete**, never for advice. Cite the source of the list in `DATA_SOURCES.md`.
-- ☐ **Optional vision-LLM fallback** (feature flag `OCR_FALLBACK=gemini|none`, off by default): if Tesseract confidence is low, send the (EXIF-stripped) image to a configured multimodal model to propose structured JSON; its output goes through the **same review screen** and is clearly labelled "AI-suggested — please verify". Requires explicit user consent per scan. Keep the key in env.
-- ☐ Handwritten prescriptions: show an honest banner ("Handwriting may not be read correctly — please verify each field"); do not pretend support.
-- ☐ Store scan history; allow re-scan/re-parse of a stored image with a different mode.
-- ☐ Tests: golden-file tests on `sample_rx.png`, `sample_rx_needs_check.png`, plus 20 new synthetic images (varied fonts, noise, rotation ±5°); Hindi timing word parser tests; date normalisation tests.
+- [x] **In-app camera capture** (`getUserMedia`, rear camera, tap-to-focus hint, grid overlay, torch toggle if supported) + gallery upload + drag-and-drop (desktop) + paste.
+- [x] **Client-side image prep:** auto-rotate (EXIF), crop/perspective-correct UI (manual 4-corner), contrast boost, downscale to ≤ 2000 px before upload to save data.
+- [x] Blur/glare/low-light detection with a friendly "Retake — photo is blurry" hint (Laplacian variance on canvas).
+- [x] **Review & edit screen:** side-by-side original image (pinch-zoom) and editable medicine cards. Each card: name (with autocomplete), strength, dose form, timing chips (Morning / Afternoon / Evening / Night + custom time), food relation, duration, notes. Fields below confidence threshold show an amber "Please check" badge. Tapping a field highlights where it was read from the image (use Tesseract word boxes).
+- [x] Add / remove / merge medicine rows manually. "Doesn't look like a medicine" per-line dismiss.
+- [x] Choose extraction mode (Rules / Hybrid / NER) in an "Advanced" drawer; default = best-performing from `results_models.json`.
+- [x] **Hindi / bilingual prescriptions:** enable `tesseract -l eng+hin`; extend `clean_line` for Devanagari digit mapping (०-९) and common Hindi timing words (सुबह, दोपहर, शाम, रात, खाने के बाद/पहले).
+- [x] **Expand the drug dictionary** from ~30 → 300+ common Indian generics and top brand→generic mappings (e.g. Ecosprin→Aspirin, Glycomet→Metformin, Telma→Telmisartan, Pan→Pantoprazole, Dolo→Paracetamol). Store as `data/medicines.json` with `{generic, brands[], forms[], typical_strengths[]}`; use only for **spelling correction and autocomplete**, never for advice. Cite the source of the list in `DATA_SOURCES.md`.
+- [x] **Optional vision-LLM fallback** (feature flag `OCR_FALLBACK=gemini|none`, off by default): if Tesseract confidence is low, send the (EXIF-stripped) image to a configured multimodal model to propose structured JSON; its output goes through the **same review screen** and is clearly labelled "AI-suggested — please verify". Requires explicit user consent per scan. Keep the key in env.
+- [x] Handwritten prescriptions: show an honest banner ("Handwriting may not be read correctly — please verify each field"); do not pretend support.
+- [x] Store scan history; allow re-scan/re-parse of a stored image with a different mode.
+- [x] Tests: golden-file tests on `sample_rx.png`, `sample_rx_needs_check.png`, plus 20 new synthetic images (varied fonts, noise, rotation ±5°); Hindi timing word parser tests; date normalisation tests.
 - **Gate:** end-to-end e2e test (Playwright) "upload sample → edit one field → confirm → see doses in Today".
 
 ### Phase 5 — Reminders & notifications (make it actually remind)

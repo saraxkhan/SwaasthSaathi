@@ -94,10 +94,23 @@ def preprocess(img: Image.Image) -> Image.Image:
     return g.point(lambda p: 255 if p > 150 else 0)
 
 
+def _ocr_lang() -> str:
+    """Use eng+hin when Hindi tessdata is installed, otherwise eng."""
+    if pytesseract is None:
+        return "eng"
+    try:
+        langs = set(pytesseract.get_languages(config=""))
+        if "hin" in langs:
+            return "eng+hin"
+    except Exception:
+        pass
+    return "eng"
+
+
 def ocr_image(img: Image.Image) -> str:
     if pytesseract is None:
         raise RuntimeError("pytesseract is not installed")
-    return pytesseract.image_to_string(preprocess(img), config="--psm 6")
+    return pytesseract.image_to_string(preprocess(img), lang=_ocr_lang(), config="--psm 6")
 
 
 def correct_name(name: str):
@@ -133,10 +146,14 @@ def parse_times(line: str, slot_times=None):
     for key in sorted(custom_abbrev, key=len, reverse=True):
         if re.search(r"\b" + re.escape(key) + r"\b", low):
             return custom_abbrev[key]
-    if "night" in low:
+    if "night" in low or "रात" in low:
         return [night]
-    if "morning" in low:
+    if "morning" in low or "सुबह" in low:
         return [morning]
+    if "afternoon" in low or "दोपहर" in low:
+        return [afternoon]
+    if "evening" in low or "शाम" in low:
+        return [evening]
     return []
 
 
@@ -156,9 +173,29 @@ def parse_food(line: str) -> str:
     return ""
 
 
+DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+HINDI_PHRASES = (
+    ("खाने के बाद", "after food"),
+    ("खाने से पहले", "before food"),
+    ("खाली पेट", "empty stomach"),
+    ("दिन में दो बार", "BD"),
+    ("दिन में तीन बार", "TDS"),
+    ("सुबह", "morning"),
+    ("दोपहर", "afternoon"),
+    ("शाम", "evening"),
+    ("रात", "at night"),
+    ("सप्ताह", "weeks"),
+    ("हफ्ते", "weeks"),
+    ("दिन", "days"),
+)
+
+
 def clean_line(line: str) -> str:
-    """Repair common OCR noise before parsing (stray punctuation, glued tokens)."""
-    t = re.sub(r"[^\w\s.\-/×]", " ", line)  # drop stray symbols such as : ! |
+    """Repair common OCR noise and normalise Hindi Devanagari digits/timings before parsing."""
+    t = line.translate(DEVANAGARI_DIGITS)
+    for hi_phrase, en_phrase in HINDI_PHRASES:
+        t = t.replace(hi_phrase, f" {en_phrase} ")
+    t = re.sub(r"[^\w\s.\-/×]", " ", t)  # drop stray symbols such as : ! |
     t = re.sub(r"(?<=[A-Za-z])\.(?=\d)", " ", t)  # 'Dapagliflozin.10' -> 'Dapagliflozin 10'
     t = re.sub(r"(?<=[A-Za-z0-9])x(?=\s*\d)", " x ", t)  # '1-0-1x5days' -> '1-0-1 x 5days'
     t = re.sub(r"(\d)\s*[.\-]\s*(?=(?:days?|weeks?)\b)", r"\1 ", t, flags=re.I)  # '30.days'
@@ -233,7 +270,9 @@ def ocr_lines_with_confidence(img: Image.Image):
     """Return [(line_text, mean_word_confidence)] using Tesseract word confidences."""
     if pytesseract is None:
         raise RuntimeError("pytesseract is not installed")
-    d = pytesseract.image_to_data(preprocess(img), config="--psm 6", output_type=pytesseract.Output.DICT)
+    d = pytesseract.image_to_data(
+        preprocess(img), lang=_ocr_lang(), config="--psm 6", output_type=pytesseract.Output.DICT
+    )
     lines = {}
     for i, w in enumerate(d["text"]):
         if not w.strip():

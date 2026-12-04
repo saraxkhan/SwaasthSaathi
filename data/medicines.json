@@ -1,0 +1,4860 @@
+[
+  {
+    "generic": "Metformin",
+    "brands": [
+      "Glycomet",
+      "Gluconorm",
+      "Obimet",
+      "Metsmall"
+    ],
+    "forms": [
+      "Tab",
+      "Tab SR"
+    ],
+    "typical_strengths": [
+      "500 mg",
+      "850 mg",
+      "1000 mg"
+    ]
+  },
+  {
+    "generic": "Glimepiride",
+    "brands": [
+      "Amaryl",
+      "Glimestar",
+      "Glimiprex",
+      "Zoryl"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "1 mg",
+      "2 mg",
+      "4 mg"
+    ]
+  },
+  {
+    "generic": "Telmisartan",
+    "brands": [
+      "Telma",
+      "Telmikind",
+      "Telsar",
+      "Cresar"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "20 mg",
+      "40 mg",
+      "80 mg"
+    ]
+  },
+  {
+    "generic": "Amlodipine",
+    "brands": [
+      "Stamlo",
+      "Amlokind",
+      "Amlopress",
+      "Amlopres"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "2.5 mg",
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Losartan",
+    "brands": [
+      "Losar",
+      "Repace",
+      "Losakind",
+      "Tozaar"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "25 mg",
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Atorvastatin",
+    "brands": [
+      "Atorva",
+      "Tonact",
+      "Storvas",
+      "Lipitor"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "20 mg",
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Rosuvastatin",
+    "brands": [
+      "Rosuvas",
+      "Rozavel",
+      "Rosukem",
+      "Crestor"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Omeprazole",
+    "brands": [
+      "Omez",
+      "Ocid",
+      "Lomac"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "20 mg",
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Pantoprazole",
+    "brands": [
+      "Pan",
+      "Pantocid",
+      "Pantop",
+      "Pan-D"
+    ],
+    "forms": [
+      "Tab",
+      "Cap"
+    ],
+    "typical_strengths": [
+      "20 mg",
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Levothyroxine",
+    "brands": [
+      "Thyronorm",
+      "Eltroxin",
+      "Thyrox"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "25 mcg",
+      "50 mcg",
+      "75 mcg",
+      "100 mcg"
+    ]
+  },
+  {
+    "generic": "Aspirin",
+    "brands": [
+      "Ecosprin",
+      "Disprin",
+      "Loprin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "75 mg",
+      "150 mg",
+      "325 mg"
+    ]
+  },
+  {
+    "generic": "Clopidogrel",
+    "brands": [
+      "Clopivas",
+      "Plavix",
+      "Clopitab",
+      "Deplatt"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "75 mg",
+      "150 mg"
+    ]
+  },
+  {
+    "generic": "Paracetamol",
+    "brands": [
+      "Dolo",
+      "Calpol",
+      "Crocin",
+      "Pacimol"
+    ],
+    "forms": [
+      "Tab",
+      "Syp"
+    ],
+    "typical_strengths": [
+      "500 mg",
+      "650 mg",
+      "250 mg"
+    ]
+  },
+  {
+    "generic": "Azithromycin",
+    "brands": [
+      "Azithral",
+      "Azee",
+      "Zady",
+      "Azikem"
+    ],
+    "forms": [
+      "Tab",
+      "Syp"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Amoxicillin",
+    "brands": [
+      "Mox",
+      "Novamox",
+      "Almox"
+    ],
+    "forms": [
+      "Cap",
+      "Syp"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Amoxicillin + Clavulanate",
+    "brands": [
+      "Augmentin",
+      "Moxikind-CV",
+      "Clavam"
+    ],
+    "forms": [
+      "Tab",
+      "Syp"
+    ],
+    "typical_strengths": [
+      "625 mg",
+      "375 mg"
+    ]
+  },
+  {
+    "generic": "Cetirizine",
+    "brands": [
+      "Cetzine",
+      "Zyrtec",
+      "Okacet",
+      "Alerid"
+    ],
+    "forms": [
+      "Tab",
+      "Syp"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Levocetirizine",
+    "brands": [
+      "Levocet",
+      "Xyzal",
+      "1-AL",
+      "Teczine"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Montelukast",
+    "brands": [
+      "Montair",
+      "Singulair",
+      "Telekast"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Metoprolol",
+    "brands": [
+      "Betaloc",
+      "Metolar",
+      "Seloken",
+      "Metocard"
+    ],
+    "forms": [
+      "Tab",
+      "Tab XL"
+    ],
+    "typical_strengths": [
+      "25 mg",
+      "50 mg",
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Atenolol",
+    "brands": [
+      "Aten",
+      "Tenormin",
+      "Betacard"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "25 mg",
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Ramipril",
+    "brands": [
+      "Cardace",
+      "Ramistar",
+      "Hopace"
+    ],
+    "forms": [
+      "Tab",
+      "Cap"
+    ],
+    "typical_strengths": [
+      "2.5 mg",
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Nebivolol",
+    "brands": [
+      "Nebicard",
+      "Nebistar",
+      "Nodon"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "2.5 mg",
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Dapagliflozin",
+    "brands": [
+      "Forxiga",
+      "Daparyl",
+      "Udapa",
+      "Oxra"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Teneligliptin",
+    "brands": [
+      "Teneliglip",
+      "Tenepla",
+      "Ziten",
+      "Tendia"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Febuxostat",
+    "brands": [
+      "Febustat",
+      "Zurig",
+      "Febutaz"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "40 mg",
+      "80 mg"
+    ]
+  },
+  {
+    "generic": "Rabeprazole",
+    "brands": [
+      "Rablet",
+      "Razo",
+      "Rabeloc",
+      "Cyra"
+    ],
+    "forms": [
+      "Tab",
+      "Cap"
+    ],
+    "typical_strengths": [
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Esomeprazole",
+    "brands": [
+      "Nexpro",
+      "Sompraz",
+      "Raciper"
+    ],
+    "forms": [
+      "Tab",
+      "Cap"
+    ],
+    "typical_strengths": [
+      "20 mg",
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Furosemide",
+    "brands": [
+      "Lasix",
+      "Frusenex"
+    ],
+    "forms": [
+      "Tab",
+      "Inj"
+    ],
+    "typical_strengths": [
+      "40 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Calcium + Vitamin D3",
+    "brands": [
+      "Shelcal",
+      "Gemcal",
+      "Cipcal"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Sitagliptin",
+    "brands": [
+      "Januvia",
+      "Istavel",
+      "Sitaxa"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "50 mg",
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Vildagliptin",
+    "brands": [
+      "Galvus",
+      "Zomelis",
+      "Jalra"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Gliclazide",
+    "brands": [
+      "Diamicron",
+      "Glizid",
+      "Reclide"
+    ],
+    "forms": [
+      "Tab",
+      "Tab XR"
+    ],
+    "typical_strengths": [
+      "30 mg",
+      "60 mg",
+      "80 mg"
+    ]
+  },
+  {
+    "generic": "Empagliflozin",
+    "brands": [
+      "Jardiance",
+      "Gibtulio",
+      "Empaone"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "25 mg"
+    ]
+  },
+  {
+    "generic": "Linagliptin",
+    "brands": [
+      "Trajenta",
+      "Ondero"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Pioglitazone",
+    "brands": [
+      "Pioglar",
+      "Pioz",
+      "Glitaris"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "15 mg",
+      "30 mg"
+    ]
+  },
+  {
+    "generic": "Insulin Glargine",
+    "brands": [
+      "Lantus",
+      "Basalog",
+      "Glaritus"
+    ],
+    "forms": [
+      "Inj"
+    ],
+    "typical_strengths": [
+      "100 iu"
+    ]
+  },
+  {
+    "generic": "Insulin Lispro",
+    "brands": [
+      "Humalog"
+    ],
+    "forms": [
+      "Inj"
+    ],
+    "typical_strengths": [
+      "100 iu"
+    ]
+  },
+  {
+    "generic": "Insulin Regular",
+    "brands": [
+      "Actrapid",
+      "Human Mixtard"
+    ],
+    "forms": [
+      "Inj"
+    ],
+    "typical_strengths": [
+      "40 iu",
+      "100 iu"
+    ]
+  },
+  {
+    "generic": "Voglibose",
+    "brands": [
+      "Vogli",
+      "Volibo",
+      "Voglistar"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "0.2 mg",
+      "0.3 mg"
+    ]
+  },
+  {
+    "generic": "Bisoprolol",
+    "brands": [
+      "Concor",
+      "Biselect",
+      "Corbis"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "2.5 mg",
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Carvedilol",
+    "brands": [
+      "Carloc",
+      "Cardivas",
+      "Carca"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "3.125 mg",
+      "6.25 mg",
+      "12.5 mg"
+    ]
+  },
+  {
+    "generic": "Olmesartan",
+    "brands": [
+      "Olmezest",
+      "Olsar",
+      "Olmy"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "20 mg",
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Enalapril",
+    "brands": [
+      "Envas",
+      "Enam"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "2.5 mg",
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Lisinopril",
+    "brands": [
+      "Listril",
+      "Lipril"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Spironolactone",
+    "brands": [
+      "Aldactone"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "25 mg",
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Torsemide",
+    "brands": [
+      "Dytor",
+      "Tide"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Hydrochlorothiazide",
+    "brands": [
+      "Aquazide",
+      "Hydrazide"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "12.5 mg",
+      "25 mg"
+    ]
+  },
+  {
+    "generic": "Chlorthalidone",
+    "brands": [
+      "CTD",
+      "Thaloric"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "6.25 mg",
+      "12.5 mg"
+    ]
+  },
+  {
+    "generic": "Cilnidipine",
+    "brands": [
+      "Cilacar",
+      "Cilaheart",
+      "Nexovas"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Nifedipine",
+    "brands": [
+      "Nicardia",
+      "Depin"
+    ],
+    "forms": [
+      "Tab",
+      "Cap"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Diltiazem",
+    "brands": [
+      "Dilzem",
+      "Angizem"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "30 mg",
+      "60 mg",
+      "90 mg"
+    ]
+  },
+  {
+    "generic": "Isosorbide Mononitrate",
+    "brands": [
+      "Imdur",
+      "Monotrate",
+      "Ismo"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "20 mg",
+      "30 mg"
+    ]
+  },
+  {
+    "generic": "Nitroglycerin",
+    "brands": [
+      "Angispan",
+      "Nitrocontin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "2.6 mg",
+      "6.4 mg"
+    ]
+  },
+  {
+    "generic": "Trimetazidine",
+    "brands": [
+      "Flavedon",
+      "Carvidon"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "35 mg"
+    ]
+  },
+  {
+    "generic": "Ivabradine",
+    "brands": [
+      "Ivabrad",
+      "Coralan",
+      "Inapure"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "7.5 mg"
+    ]
+  },
+  {
+    "generic": "Sacubitril + Valsartan",
+    "brands": [
+      "Vymada",
+      "Azmarda",
+      "Cidmus"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "50 mg",
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Ticagrelor",
+    "brands": [
+      "Brilinta",
+      "Axcer"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "60 mg",
+      "90 mg"
+    ]
+  },
+  {
+    "generic": "Prasugrel",
+    "brands": [
+      "Prasita",
+      "Effient"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Rivaroxaban",
+    "brands": [
+      "Xarelto",
+      "Rivarox"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "15 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Apixaban",
+    "brands": [
+      "Eliquis",
+      "Apigat"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "2.5 mg",
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Dabigatran",
+    "brands": [
+      "Pradaxa",
+      "Dabigo"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "110 mg",
+      "150 mg"
+    ]
+  },
+  {
+    "generic": "Warfarin",
+    "brands": [
+      "Warf",
+      "Uniwarfin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "1 mg",
+      "2 mg",
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Fenofibrate",
+    "brands": [
+      "Lipicard",
+      "Fenolip"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "145 mg",
+      "160 mg"
+    ]
+  },
+  {
+    "generic": "Simvastatin",
+    "brands": [
+      "Simvotin",
+      "Zocor"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Ezetimibe",
+    "brands": [
+      "Ezedoc",
+      "Zetia"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Domperidone",
+    "brands": [
+      "Domstal",
+      "Vomistop"
+    ],
+    "forms": [
+      "Tab",
+      "Syp"
+    ],
+    "typical_strengths": [
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Ondansetron",
+    "brands": [
+      "Emeset",
+      "Ondem",
+      "Vomikind"
+    ],
+    "forms": [
+      "Tab",
+      "Syp"
+    ],
+    "typical_strengths": [
+      "4 mg",
+      "8 mg"
+    ]
+  },
+  {
+    "generic": "Ranitidine",
+    "brands": [
+      "Rantac",
+      "Aciloc",
+      "Zinetac"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "150 mg",
+      "300 mg"
+    ]
+  },
+  {
+    "generic": "Famotidine",
+    "brands": [
+      "Famocid",
+      "Topcid"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "20 mg",
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Sucralfate",
+    "brands": [
+      "Sucrafil"
+    ],
+    "forms": [
+      "Syp"
+    ],
+    "typical_strengths": [
+      "1 g"
+    ]
+  },
+  {
+    "generic": "Metoclopramide",
+    "brands": [
+      "Perinorm",
+      "Reglan"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Loperamide",
+    "brands": [
+      "Eldoper",
+      "Imodium"
+    ],
+    "forms": [
+      "Cap",
+      "Tab"
+    ],
+    "typical_strengths": [
+      "2 mg"
+    ]
+  },
+  {
+    "generic": "Racecadotril",
+    "brands": [
+      "Redotil",
+      "Zedott"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Lactulose",
+    "brands": [
+      "Duphalac",
+      "Looz",
+      "Cremaffin"
+    ],
+    "forms": [
+      "Syp"
+    ],
+    "typical_strengths": [
+      "10 g"
+    ]
+  },
+  {
+    "generic": "Polyethylene Glycol",
+    "brands": [
+      "Peglec",
+      "Laxopeg"
+    ],
+    "forms": [
+      "Powder"
+    ],
+    "typical_strengths": [
+      "17 g"
+    ]
+  },
+  {
+    "generic": "Ursodeoxycholic Acid",
+    "brands": [
+      "Udiliv",
+      "Ursocol"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "150 mg",
+      "300 mg"
+    ]
+  },
+  {
+    "generic": "Dicyclomine",
+    "brands": [
+      "Meftal-Spas",
+      "Cyclopam"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Drotaverine",
+    "brands": [
+      "Drotin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "40 mg",
+      "80 mg"
+    ]
+  },
+  {
+    "generic": "Cefixime",
+    "brands": [
+      "Taxim-O",
+      "Zifi",
+      "Mahacef"
+    ],
+    "forms": [
+      "Tab",
+      "Syp"
+    ],
+    "typical_strengths": [
+      "200 mg",
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Ciprofloxacin",
+    "brands": [
+      "Ciplox",
+      "Cifran"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Ofloxacin",
+    "brands": [
+      "Oflox",
+      "Zanocin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "200 mg",
+      "400 mg"
+    ]
+  },
+  {
+    "generic": "Levofloxacin",
+    "brands": [
+      "Levoflox",
+      "Glevo",
+      "L-Cin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg",
+      "750 mg"
+    ]
+  },
+  {
+    "generic": "Doxycycline",
+    "brands": [
+      "Doxt-SL",
+      "Doxy-1"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Metronidazole",
+    "brands": [
+      "Flagyl",
+      "Metrogyl"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "200 mg",
+      "400 mg"
+    ]
+  },
+  {
+    "generic": "Ornidazole",
+    "brands": [
+      "Ornigreat",
+      "Dazolic"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Cefuroxime",
+    "brands": [
+      "Ceftum",
+      "Altacef"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Cefpodoxime",
+    "brands": [
+      "Cepodem",
+      "Monocef-O"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "100 mg",
+      "200 mg"
+    ]
+  },
+  {
+    "generic": "Cephalexin",
+    "brands": [
+      "Phexin",
+      "Sporidex"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Clarithromycin",
+    "brands": [
+      "Claribid",
+      "Klaricid"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Erythromycin",
+    "brands": [
+      "Althrocin",
+      "Erythrocin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Nitrofurantoin",
+    "brands": [
+      "Furadantin",
+      "Niftas"
+    ],
+    "forms": [
+      "Tab",
+      "Cap"
+    ],
+    "typical_strengths": [
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Cotrimoxazole",
+    "brands": [
+      "Septran",
+      "Bactrim"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "480 mg",
+      "960 mg"
+    ]
+  },
+  {
+    "generic": "Linezolid",
+    "brands": [
+      "Lizolid",
+      "Linid"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "600 mg"
+    ]
+  },
+  {
+    "generic": "Fluconazole",
+    "brands": [
+      "Forcan",
+      "Zocon",
+      "Fluka"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "150 mg",
+      "200 mg"
+    ]
+  },
+  {
+    "generic": "Itraconazole",
+    "brands": [
+      "Candiforce",
+      "Itaspor"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "100 mg",
+      "200 mg"
+    ]
+  },
+  {
+    "generic": "Terbinafine",
+    "brands": [
+      "Terbinaforce",
+      "Sebifin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg"
+    ]
+  },
+  {
+    "generic": "Albendazole",
+    "brands": [
+      "Zentel",
+      "Bandy"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "400 mg"
+    ]
+  },
+  {
+    "generic": "Ivermectin",
+    "brands": [
+      "Ivecop"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "12 mg"
+    ]
+  },
+  {
+    "generic": "Acyclovir",
+    "brands": [
+      "Acivir",
+      "Zovirax"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "400 mg",
+      "800 mg"
+    ]
+  },
+  {
+    "generic": "Oseltamivir",
+    "brands": [
+      "Fluvir",
+      "Antiflu"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "75 mg"
+    ]
+  },
+  {
+    "generic": "Ibuprofen",
+    "brands": [
+      "Brufen",
+      "Ibugesic"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "200 mg",
+      "400 mg"
+    ]
+  },
+  {
+    "generic": "Diclofenac",
+    "brands": [
+      "Voveran",
+      "Reactin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "50 mg",
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Aceclofenac",
+    "brands": [
+      "Zerodol",
+      "Hifenac"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Naproxen",
+    "brands": [
+      "Naprosyn",
+      "Naxdom"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Etoricoxib",
+    "brands": [
+      "Nucoxia",
+      "Etoshine",
+      "Retoz"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "60 mg",
+      "90 mg",
+      "120 mg"
+    ]
+  },
+  {
+    "generic": "Mefenamic Acid",
+    "brands": [
+      "Meftal"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Ketorolac",
+    "brands": [
+      "Ketorol-DT"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Tramadol",
+    "brands": [
+      "Ultracet",
+      "Contramal"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Piroxicam",
+    "brands": [
+      "Dolonex"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Salbutamol",
+    "brands": [
+      "Asthalin"
+    ],
+    "forms": [
+      "Tab",
+      "Inhaler"
+    ],
+    "typical_strengths": [
+      "2 mg",
+      "4 mg"
+    ]
+  },
+  {
+    "generic": "Levosalbutamol",
+    "brands": [
+      "Levolin"
+    ],
+    "forms": [
+      "Inhaler",
+      "Syp"
+    ],
+    "typical_strengths": [
+      "1 mg"
+    ]
+  },
+  {
+    "generic": "Budesonide",
+    "brands": [
+      "Budecort",
+      "Pulmicort"
+    ],
+    "forms": [
+      "Inhaler"
+    ],
+    "typical_strengths": [
+      "200 mcg",
+      "400 mcg"
+    ]
+  },
+  {
+    "generic": "Formoterol + Budesonide",
+    "brands": [
+      "Foracort",
+      "Symbicort",
+      "Budamate"
+    ],
+    "forms": [
+      "Inhaler"
+    ],
+    "typical_strengths": [
+      "200 mcg",
+      "400 mcg"
+    ]
+  },
+  {
+    "generic": "Tiotropium",
+    "brands": [
+      "Tiova"
+    ],
+    "forms": [
+      "Inhaler"
+    ],
+    "typical_strengths": [
+      "18 mcg"
+    ]
+  },
+  {
+    "generic": "Doxofylline",
+    "brands": [
+      "Doxolin",
+      "Doxovent"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "400 mg"
+    ]
+  },
+  {
+    "generic": "Acebrophylline",
+    "brands": [
+      "AB-Phylline"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Ambroxol",
+    "brands": [
+      "Mucolite",
+      "Ambrodil"
+    ],
+    "forms": [
+      "Syp",
+      "Tab"
+    ],
+    "typical_strengths": [
+      "30 mg"
+    ]
+  },
+  {
+    "generic": "Acetylcysteine",
+    "brands": [
+      "Mucinac"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "600 mg"
+    ]
+  },
+  {
+    "generic": "Dextromethorphan",
+    "brands": [
+      "Benadryl DR",
+      "Ascoril-D"
+    ],
+    "forms": [
+      "Syp"
+    ],
+    "typical_strengths": [
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Fexofenadine",
+    "brands": [
+      "Allegra"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "120 mg",
+      "180 mg"
+    ]
+  },
+  {
+    "generic": "Loratadine",
+    "brands": [
+      "Lorfast"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Desloratadine",
+    "brands": [
+      "Deslor"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Bilastine",
+    "brands": [
+      "Bilazest",
+      "Bilasure"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Prednisolone",
+    "brands": [
+      "Wysolone",
+      "Omnacortil"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Methylprednisolone",
+    "brands": [
+      "Medrol"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "4 mg",
+      "8 mg",
+      "16 mg"
+    ]
+  },
+  {
+    "generic": "Deflazacort",
+    "brands": [
+      "Defcort",
+      "Dezacor"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "6 mg"
+    ]
+  },
+  {
+    "generic": "Hydrocortisone",
+    "brands": [
+      "CortS"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Methylcobalamin",
+    "brands": [
+      "Nurokind",
+      "Methycobal",
+      "Meconerv"
+    ],
+    "forms": [
+      "Tab",
+      "Cap"
+    ],
+    "typical_strengths": [
+      "500 mcg",
+      "1500 mcg"
+    ]
+  },
+  {
+    "generic": "Folic Acid",
+    "brands": [
+      "Folvite"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Ferrous Ascorbate",
+    "brands": [
+      "Orofer-XT",
+      "Dexorange"
+    ],
+    "forms": [
+      "Tab",
+      "Syp"
+    ],
+    "typical_strengths": [
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Cyanocobalamin",
+    "brands": [
+      "Neurobion"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "15 mcg"
+    ]
+  },
+  {
+    "generic": "Cholecalciferol",
+    "brands": [
+      "Uprise-D3",
+      "Calcirol",
+      "D-Rise"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "60000 iu"
+    ]
+  },
+  {
+    "generic": "Zinc Sulfate",
+    "brands": [
+      "Zincovit"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Allopurinol",
+    "brands": [
+      "Zyloric",
+      "Ciploric"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "100 mg",
+      "300 mg"
+    ]
+  },
+  {
+    "generic": "Colchicine",
+    "brands": [
+      "Goutnil",
+      "Zycolchin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "0.5 mg"
+    ]
+  },
+  {
+    "generic": "Tamsulosin",
+    "brands": [
+      "Urimax",
+      "Veltam",
+      "Contiflo"
+    ],
+    "forms": [
+      "Cap",
+      "Tab"
+    ],
+    "typical_strengths": [
+      "0.4 mg"
+    ]
+  },
+  {
+    "generic": "Silodosin",
+    "brands": [
+      "Silodal",
+      "Rapilif"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "4 mg",
+      "8 mg"
+    ]
+  },
+  {
+    "generic": "Finasteride",
+    "brands": [
+      "Finpecia",
+      "Proscar"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "1 mg",
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Dutasteride",
+    "brands": [
+      "Dutas"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "0.5 mg"
+    ]
+  },
+  {
+    "generic": "Mirabegron",
+    "brands": [
+      "Mirago",
+      "Betmiga"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "25 mg",
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Solifenacin",
+    "brands": [
+      "Soliten",
+      "Vesicare"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Sildenafil",
+    "brands": [
+      "Vigore",
+      "Penegra"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "25 mg",
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Tadalafil",
+    "brands": [
+      "Tadalis",
+      "Cialis"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Sertraline",
+    "brands": [
+      "Zoloft",
+      "Serta",
+      "Daxid"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "25 mg",
+      "50 mg",
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Escitalopram",
+    "brands": [
+      "Nexito",
+      "Cipralex",
+      "Stalopam"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Fluoxetine",
+    "brands": [
+      "Fludac",
+      "Prozac"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Amitriptyline",
+    "brands": [
+      "Tryptomer",
+      "Sarotena"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "25 mg"
+    ]
+  },
+  {
+    "generic": "Duloxetine",
+    "brands": [
+      "Duzela",
+      "Cymbalta"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "20 mg",
+      "30 mg",
+      "60 mg"
+    ]
+  },
+  {
+    "generic": "Venlafaxine",
+    "brands": [
+      "Veniz",
+      "Efexor"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "37.5 mg",
+      "75 mg"
+    ]
+  },
+  {
+    "generic": "Mirtazapine",
+    "brands": [
+      "Mirnite",
+      "Mirtaz"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "7.5 mg",
+      "15 mg"
+    ]
+  },
+  {
+    "generic": "Clonazepam",
+    "brands": [
+      "Petril",
+      "Zapiz",
+      "Lonazep"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "0.25 mg",
+      "0.5 mg"
+    ]
+  },
+  {
+    "generic": "Alprazolam",
+    "brands": [
+      "Alprax",
+      "Restyl"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "0.25 mg",
+      "0.5 mg"
+    ]
+  },
+  {
+    "generic": "Lorazepam",
+    "brands": [
+      "Ativan",
+      "Lopez"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "1 mg",
+      "2 mg"
+    ]
+  },
+  {
+    "generic": "Zolpidem",
+    "brands": [
+      "Zolfresh",
+      "Nitrest"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Melatonin",
+    "brands": [
+      "Meloset"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "3 mg"
+    ]
+  },
+  {
+    "generic": "Levetiracetam",
+    "brands": [
+      "Levera",
+      "Keppra",
+      "Torleva"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg",
+      "750 mg"
+    ]
+  },
+  {
+    "generic": "Sodium Valproate",
+    "brands": [
+      "Valparin",
+      "Encorate"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "200 mg",
+      "300 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Phenytoin",
+    "brands": [
+      "Eptoin",
+      "Dilantin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "100 mg"
+    ]
+  },
+  {
+    "generic": "Carbamazepine",
+    "brands": [
+      "Tegretol",
+      "Mazetol"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "200 mg",
+      "400 mg"
+    ]
+  },
+  {
+    "generic": "Oxcarbazepine",
+    "brands": [
+      "Oxetol",
+      "Trileptal"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "150 mg",
+      "300 mg"
+    ]
+  },
+  {
+    "generic": "Gabapentin",
+    "brands": [
+      "Gabapin",
+      "Neurontin"
+    ],
+    "forms": [
+      "Cap",
+      "Tab"
+    ],
+    "typical_strengths": [
+      "100 mg",
+      "300 mg"
+    ]
+  },
+  {
+    "generic": "Pregabalin",
+    "brands": [
+      "Pregalin",
+      "Lyrica",
+      "Maxgalin"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "75 mg",
+      "150 mg"
+    ]
+  },
+  {
+    "generic": "Donepezil",
+    "brands": [
+      "Donep",
+      "Aricept"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Memantine",
+    "brands": [
+      "Admenta"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Levodopa + Carbidopa",
+    "brands": [
+      "Syndopa",
+      "Sinemet"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "110 mg",
+      "275 mg"
+    ]
+  },
+  {
+    "generic": "Pramipexole",
+    "brands": [
+      "Pramipex"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "0.25 mg",
+      "0.5 mg"
+    ]
+  },
+  {
+    "generic": "Betahistine",
+    "brands": [
+      "Vertin",
+      "Stugeron"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "8 mg",
+      "16 mg",
+      "24 mg"
+    ]
+  },
+  {
+    "generic": "Cinnarizine",
+    "brands": [
+      "Stugeron"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "25 mg"
+    ]
+  },
+  {
+    "generic": "Propranolol",
+    "brands": [
+      "Ciplar",
+      "Inderal"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "20 mg",
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Flunarizine",
+    "brands": [
+      "Sibelium",
+      "Migranil"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Sumatriptan",
+    "brands": [
+      "Suminat"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "25 mg",
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Carbimazole",
+    "brands": [
+      "Neo-Mercazole"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg",
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Propylthiouracil",
+    "brands": [
+      "PTU"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Methotrexate",
+    "brands": [
+      "Folitrax",
+      "Mext"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "2.5 mg",
+      "7.5 mg",
+      "15 mg"
+    ]
+  },
+  {
+    "generic": "Hydroxychloroquine",
+    "brands": [
+      "HCQS",
+      "Plaquenil"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "200 mg",
+      "400 mg"
+    ]
+  },
+  {
+    "generic": "Sulfasalazine",
+    "brands": [
+      "Saaz"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Azathioprine",
+    "brands": [
+      "Azoran"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Mycophenolate Mofetil",
+    "brands": [
+      "MMF",
+      "Cellcept"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Tacrolimus",
+    "brands": [
+      "Pangraf"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "0.5 mg",
+      "1 mg"
+    ]
+  },
+  {
+    "generic": "Alendronate",
+    "brands": [
+      "Osteofos"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "70 mg"
+    ]
+  },
+  {
+    "generic": "Zoledronic Acid",
+    "brands": [
+      "Zometa"
+    ],
+    "forms": [
+      "Inj"
+    ],
+    "typical_strengths": [
+      "4 mg"
+    ]
+  },
+  {
+    "generic": "Calcitriol",
+    "brands": [
+      "Rocaltrol"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "0.25 mcg"
+    ]
+  },
+  {
+    "generic": "Tranexamic Acid",
+    "brands": [
+      "Pause",
+      "Trapic"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Ethamsylate",
+    "brands": [
+      "Dicynene"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg",
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Norethisterone",
+    "brands": [
+      "Primolut-N",
+      "Regestrone"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "5 mg"
+    ]
+  },
+  {
+    "generic": "Progesterone",
+    "brands": [
+      "Susten"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "200 mg"
+    ]
+  },
+  {
+    "generic": "Clomiphene",
+    "brands": [
+      "Fertomid"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "50 mg"
+    ]
+  },
+  {
+    "generic": "Letrozole",
+    "brands": [
+      "Letoval"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "2.5 mg"
+    ]
+  },
+  {
+    "generic": "Mifepristone",
+    "brands": [
+      "Mifegest"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "200 mg"
+    ]
+  },
+  {
+    "generic": "Serratiopeptidase",
+    "brands": [
+      "Dazen"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Trypsin + Chymotrypsin",
+    "brands": [
+      "Chymoral Forte"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "100000 au"
+    ]
+  },
+  {
+    "generic": "Baclofen",
+    "brands": [
+      "Liofen"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Thiocolchicoside",
+    "brands": [
+      "Myoril"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "4 mg",
+      "8 mg"
+    ]
+  },
+  {
+    "generic": "Chlorzoxazone",
+    "brands": [
+      "Mobizox"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg"
+    ]
+  },
+  {
+    "generic": "Tizanidine",
+    "brands": [
+      "Sirdalud"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "2 mg"
+    ]
+  },
+  {
+    "generic": "Timolol",
+    "brands": [
+      "Timolet"
+    ],
+    "forms": [
+      "Drops"
+    ],
+    "typical_strengths": [
+      "0.5%"
+    ]
+  },
+  {
+    "generic": "Latanoprost",
+    "brands": [
+      "Latoprost"
+    ],
+    "forms": [
+      "Drops"
+    ],
+    "typical_strengths": [
+      "0.005%"
+    ]
+  },
+  {
+    "generic": "Brimonidine",
+    "brands": [
+      "Alphagan"
+    ],
+    "forms": [
+      "Drops"
+    ],
+    "typical_strengths": [
+      "0.2%"
+    ]
+  },
+  {
+    "generic": "Moxifloxacin",
+    "brands": [
+      "Vigamox",
+      "Milflox"
+    ],
+    "forms": [
+      "Drops",
+      "Tab"
+    ],
+    "typical_strengths": [
+      "400 mg"
+    ]
+  },
+  {
+    "generic": "Tobramycin",
+    "brands": [
+      "Tobrex"
+    ],
+    "forms": [
+      "Drops"
+    ],
+    "typical_strengths": [
+      "0.3%"
+    ]
+  },
+  {
+    "generic": "Carboxymethylcellulose",
+    "brands": [
+      "Refresh Tears"
+    ],
+    "forms": [
+      "Drops"
+    ],
+    "typical_strengths": [
+      "0.5%"
+    ]
+  },
+  {
+    "generic": "Fluticasone",
+    "brands": [
+      "Flixonase",
+      "Flomist"
+    ],
+    "forms": [
+      "Spray"
+    ],
+    "typical_strengths": [
+      "50 mcg"
+    ]
+  },
+  {
+    "generic": "Mometasone",
+    "brands": [
+      "Momate",
+      "Metaspray"
+    ],
+    "forms": [
+      "Cream",
+      "Spray"
+    ],
+    "typical_strengths": [
+      "0.1%"
+    ]
+  },
+  {
+    "generic": "Oxymetazoline",
+    "brands": [
+      "Otrivin",
+      "Nasivion"
+    ],
+    "forms": [
+      "Drops"
+    ],
+    "typical_strengths": [
+      "0.05%"
+    ]
+  },
+  {
+    "generic": "Clotrimazole",
+    "brands": [
+      "Candid"
+    ],
+    "forms": [
+      "Cream"
+    ],
+    "typical_strengths": [
+      "1%"
+    ]
+  },
+  {
+    "generic": "Ketoconazole",
+    "brands": [
+      "Nizral"
+    ],
+    "forms": [
+      "Cream"
+    ],
+    "typical_strengths": [
+      "2%"
+    ]
+  },
+  {
+    "generic": "Mupirocin",
+    "brands": [
+      "T-Bact"
+    ],
+    "forms": [
+      "Ointment"
+    ],
+    "typical_strengths": [
+      "2%"
+    ]
+  },
+  {
+    "generic": "Fusidic Acid",
+    "brands": [
+      "Fucidin"
+    ],
+    "forms": [
+      "Cream"
+    ],
+    "typical_strengths": [
+      "2%"
+    ]
+  },
+  {
+    "generic": "Adapalene",
+    "brands": [
+      "Adaferin"
+    ],
+    "forms": [
+      "Gel"
+    ],
+    "typical_strengths": [
+      "0.1%"
+    ]
+  },
+  {
+    "generic": "Isotretinoin",
+    "brands": [
+      "Sotret",
+      "Isotroin"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "10 mg",
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Finasteride Topical",
+    "brands": [
+      "Morr F"
+    ],
+    "forms": [
+      "Solution"
+    ],
+    "typical_strengths": [
+      "5%"
+    ]
+  },
+  {
+    "generic": "Minoxidil",
+    "brands": [
+      "Tugain",
+      "Mintop"
+    ],
+    "forms": [
+      "Solution"
+    ],
+    "typical_strengths": [
+      "5%"
+    ]
+  },
+  {
+    "generic": "Oral Rehydration Salts",
+    "brands": [
+      "Electral",
+      "ORS"
+    ],
+    "forms": [
+      "Powder"
+    ],
+    "typical_strengths": [
+      "21 g"
+    ]
+  },
+  {
+    "generic": "Rifampicin",
+    "brands": [
+      "R-Cin"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "450 mg",
+      "600 mg"
+    ]
+  },
+  {
+    "generic": "Isoniazid",
+    "brands": [
+      "Solonex"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "300 mg"
+    ]
+  },
+  {
+    "generic": "Ethambutol",
+    "brands": [
+      "Combutol"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "800 mg"
+    ]
+  },
+  {
+    "generic": "Pyrazinamide",
+    "brands": [
+      "PZA-Ciba"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg",
+      "750 mg"
+    ]
+  },
+  {
+    "generic": "Tenofovir",
+    "brands": [
+      "Tenvir"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "300 mg"
+    ]
+  },
+  {
+    "generic": "Entecavir",
+    "brands": [
+      "Baraclude"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "0.5 mg"
+    ]
+  },
+  {
+    "generic": "Sofosbuvir",
+    "brands": [
+      "Sovaldi"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "400 mg"
+    ]
+  },
+  {
+    "generic": "Chloroquine",
+    "brands": [
+      "Lariago"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "250 mg"
+    ]
+  },
+  {
+    "generic": "Artemether + Lumefantrine",
+    "brands": [
+      "Coartem"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "80 mg"
+    ]
+  },
+  {
+    "generic": "Quinine",
+    "brands": [
+      "Rez-Q"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "300 mg"
+    ]
+  },
+  {
+    "generic": "Amiodarone",
+    "brands": [
+      "Cordarone"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "100 mg",
+      "200 mg"
+    ]
+  },
+  {
+    "generic": "Digoxin",
+    "brands": [
+      "Lanoxin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "0.25 mg"
+    ]
+  },
+  {
+    "generic": "Verapamil",
+    "brands": [
+      "Calaptin"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "40 mg",
+      "80 mg"
+    ]
+  },
+  {
+    "generic": "Amlodipine + Telmisartan",
+    "brands": [
+      "Telma-AM",
+      "Tazloc-AM"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Telmisartan + Hydrochlorothiazide",
+    "brands": [
+      "Telma-H",
+      "Cresar-H"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Metformin + Glimepiride",
+    "brands": [
+      "Glycomet-GP",
+      "Amaryl-M"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Sitagliptin + Metformin",
+    "brands": [
+      "Janumet",
+      "Istamet"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Vildagliptin + Metformin",
+    "brands": [
+      "Galvus Met",
+      "Zomelis Met"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Atorvastatin + Aspirin",
+    "brands": [
+      "Atorva-Asp",
+      "Ecosprin-AV"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "75 mg"
+    ]
+  },
+  {
+    "generic": "Rosuvastatin + Clopidogrel",
+    "brands": [
+      "Rosuvas-CV"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "75 mg"
+    ]
+  },
+  {
+    "generic": "Pantoprazole + Domperidone",
+    "brands": [
+      "Pan-D",
+      "Pantocid-DSR"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Rabeprazole + Domperidone",
+    "brands": [
+      "Razo-D",
+      "Cyra-D"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Esomeprazole + Domperidone",
+    "brands": [
+      "Nexpro-RD"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "40 mg"
+    ]
+  },
+  {
+    "generic": "Omeprazole + Domperidone",
+    "brands": [
+      "Omez-D"
+    ],
+    "forms": [
+      "Cap"
+    ],
+    "typical_strengths": [
+      "20 mg"
+    ]
+  },
+  {
+    "generic": "Paracetamol + Ibuprofen",
+    "brands": [
+      "Combiflam"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Aceclofenac + Paracetamol",
+    "brands": [
+      "Zerodol-P",
+      "Hifenac-P"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "500 mg"
+    ]
+  },
+  {
+    "generic": "Montelukast + Levocetirizine",
+    "brands": [
+      "Montair-LC",
+      "Telekast-L"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "10 mg"
+    ]
+  },
+  {
+    "generic": "Montelukast + Fexofenadine",
+    "brands": [
+      "Montair-FX"
+    ],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": [
+      "120 mg"
+    ]
+  },
+  {
+    "generic": "Acenocoumarol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Acetazolamide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Acetylsalicylic Acid",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Adenosine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Adrenaline",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Alfacalcidol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Alfuzosin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Alprostadil",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Amikacin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Aminophylline",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Amisulpride",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Amphotericin B",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ampicillin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Anastrozole",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Aripiprazole",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Artemether",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Artesunate",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ascorbic Acid",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Atomoxetine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Atropine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Azathioprine Sodium",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Azilsartan",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Bambuterol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Baricitinib",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Beclomethasone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Benazepril",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Bendamustine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Benidipine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Benzathine Penicillin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Benzoyl Peroxide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Betamethasone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Bethanechol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Bicalutamide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Biotin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Bisacodyl",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Bosentan",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Brimonidine + Timolol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Bromhexine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Bupropion",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Buspirone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cabergoline",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Caffeine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Calamine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Calcipotriol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Candesartan",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Capecitabine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Captopril",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Carbidopa",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Carbocisteine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Carvedilol Phosphate",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Caspofungin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cefadroxil",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cefazolin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cefepime",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cefoperazone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cefotaxime",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ceftazidime",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ceftriaxone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Celecoxib",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Chlorambucil",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Chloramphenicol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Chlordiazepoxide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Chlorhexidine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Chlorpheniramine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Chlorpromazine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cholecalciferol Drops",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ciclesonide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cilostazol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cimetidine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cinacalcet",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cisplatin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Citalopram",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Citicoline",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Clindamycin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Clobazam",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Clobetasol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Clofazimine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Clomipramine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Clonidine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Clotrimazole Troche",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Clozapine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Codeine Phosphate",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Conjugated Estrogens",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cyanocobalamin Inj",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cyclobenzaprine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cyclophosphamide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cyclosporine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Cyproheptadine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Daclatasvir",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dalteparin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Danazol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dapoxetine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dapsone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Darifenacin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Darunavir",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dasatinib",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Daunorubicin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Deferasirox",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Deferoxamine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Desmopressin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Desvenlafaxine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dexamethasone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dexchlorpheniramine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dexlansoprazole",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Diazepam",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dicloxacillin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Diethylcarbamazine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Difluprednate",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Diltiazem ER",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dimenhydrinate",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Diphenhydramine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dipyridamole",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Disulfiram",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dobutamine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Docetaxel",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dolutegravir",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dopamine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dorzolamide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Doxazosin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Doxepin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Doxorubicin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Doxylamine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Dulaglutide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ebastine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Efavirenz",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Eletriptan",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Elvitegravir",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Emtricitabine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Enoxaparin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Entacapone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Epirubicin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Eplerenone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Epoetin Alfa",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ergocalciferol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Erlotinib",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ertapenem",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Escitalopram + Clonazepam",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Eslicarbazepine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Esmolol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Estradiol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Etanercept",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ethambutol + Isoniazid",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ethinylestradiol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Etodolac",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Etoposide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Exemestane",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Factor VIII",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Famciclovir",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Febuxostat XR",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Felodipine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Fentanyl",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ferrous Fumarate",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ferrous Sulfate",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Filgrastim",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Flecainide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Fludrocortisone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Flumazenil",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Fluorometholone",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Fluorouracil",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Flupenthixol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Flurbiprofen",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Flutamide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Fluvastatin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Fluvoxamine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Fondaparinux",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Formoterol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Fosfomycin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Fosphenytoin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Fulvestrant",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Gabapentin + Methylcobalamin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Ganciclovir",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Gatifloxacin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Gefitinib",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Gemcitabine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Gemfibrozil",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Gentamicin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Glibenclamide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Glipizide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Glucagon",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Glyburide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Glycopyrrolate",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Goserelin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Granisetron",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Griseofulvin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Haloperidol",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Heparin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Human Albumin",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Hydralazine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Hydroxyzine",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  },
+  {
+    "generic": "Hyoscine Butylbromide",
+    "brands": [],
+    "forms": [
+      "Tab"
+    ],
+    "typical_strengths": []
+  }
+]

@@ -25,3 +25,7 @@
 ### 6. Linting & Typechecking on Windows
 - **Observation:** `ruff` and `black` run cleanly via `python -m ruff` / `python -m black`. `mypy`'s compiled `mypyc` DLL extension (`librt` / `mypy.internal`) is blocked locally by Windows Application Control policy.
 - **Decision:** Keep `mypy` configured in `pyproject.toml` and enabled in `.github/workflows/ci.yml` (Ubuntu Linux runner) while verifying `ruff` and `black` locally on every phase.
+
+### 7. Preserving `KNOWN_MEDICINES` Benchmark Split Alongside Expanded 300+ Catalog
+- **Observation:** `synth.py` explicitly splits `TEST_MEDS` so the first 5 drugs are in `extractor.KNOWN_MEDICINES` and the last 5 (`Nebivolol`, `Dapagliflozin`, `Teneligliptin`, `Febuxostat`, `Rabeprazole`) are out-of-dictionary to test `needs_check` flagging and OCR generalization.
+- **Decision:** Keep `extractor.KNOWN_MEDICINES` unchanged for benchmark integrity, and load the expanded 300+ `data/medicines.json` catalog inside `backend/app/services/medicine_catalog.py` for UI autocomplete, brand-to-generic tagging, and duplicate-ingredient notices.
