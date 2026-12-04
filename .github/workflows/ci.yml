@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main, pwa-upgrade]
+  pull_request:
+    branches: [main, pwa-upgrade]
+
+jobs:
+  backend-lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Tesseract OCR
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-hin
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint with ruff
+        run: ruff check extractor.py db.py reminders.py app.py
+      - name: Typecheck with mypy
+        run: mypy extractor.py db.py reminders.py
+      - name: Run core unittest suite
+        run: python tests.py
+      - name: Run FastAPI pytest suite (when present)
+        run: |
+          if [ -d "backend/tests" ]; then
+            pytest backend/tests --cov=backend/app --cov-report=term-missing
+          fi

@@ -1,8 +1,11 @@
 # SwasthSaathi 🩺
 
-**SwasthSaathi** (स्वास्थ साथी — "Health Companion") is a Python + Streamlit web app that turns a photo of a medical prescription into a structured health record, a daily medicine schedule, refill/follow-up alerts, and a family view.
+[![CI](https://github.com/saraxkhan/SwaasthSaathi/actions/workflows/ci.yml/badge.svg)](https://github.com/saraxkhan/SwaasthSaathi/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 
-> **Important:** SwasthSaathi is a record-keeping and reminder aid only. It does **not** give medical advice, diagnose, or recommend or change any medicine.
+**SwasthSaathi** (स्वास्थ साथी — "Health Companion") turns a photo of a medical prescription into a structured health record, a daily medicine schedule, refill/follow-up alerts, and a family caregiver view.
+
+> **Important:** SwasthSaathi organises your records and reminders. It does **not** give medical advice. Confirm with your doctor or pharmacist.
 
 ---
 
@@ -102,10 +105,11 @@ All tests should pass. The test suite covers:
 - Seed demo idempotency
 - i18n label coverage
 - Dose log CSV export (`export_dose_log_csv`) for risk model training
-- Named Entity Recognition (NER) token tagger (independent & MEMM Viterbi decoder)
+- Named Entity Recognition (NER) token tagger (independent & MEMM greedy L-to-R decoder)
 - Missed-dose risk model (feature pipeline, heuristic baseline, Logistic Regression, and Gradient Boosting)
+- Phase 0 repairs: Indian day-first ISO date normalisation, patient timezone (`Asia/Kolkata`), custom slot times, skip/snooze/undo & missed materialisation
 
-All 32 tests pass.
+All 36 tests pass.
 
 ---
 
