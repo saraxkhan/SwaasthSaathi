@@ -194,5 +194,5 @@ python evaluate.py --dir real_rx --truth real_rx/truth.json
 
 ## License
 
-This is a college mini-project (B.Tech CSE-AIML). Not intended for production medical use.
+Not intended for production medical use.
 
