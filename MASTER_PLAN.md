@@ -76,7 +76,7 @@ Known issues the agent must verify and fix:
 - [x] **Timezone naivety:** all `datetime.now()` calls are server-local. Store each user's IANA timezone (default `Asia/Kolkata`) and compute "today" in it.
 - [x] **Hard-coded dose times** (`SLOT_TIMES`, `ABBREV`) — make them per-patient configurable (breakfast / lunch / dinner / bedtime times) and let the user edit each reminder time.
 - [x] **No "skipped" or "undo" for doses**; `mark_taken` is one-way. Add `skipped`, `undo`, and `snoozed`.
-- [ ] **Auth is only a "family code"** — anyone who guesses it sees a patient's health data. Replace with real auth (Phase 2).
+- [x] **Auth is only a "family code"** — anyone who guesses it sees a patient's health data. Replace with real auth (Phase 2).
 - [x] `dose_log` only records taken doses; "missed" is inferred. Keep inference but also persist a nightly "missed" materialisation so history/risk training are accurate.
 - [ ] Only ~30 medicines in `KNOWN_MEDICINES`. Expand (Phase 4).
 - [x] `README` says "32 tests" — recount and keep the number accurate.
@@ -158,16 +158,16 @@ Legend: ☐ = to do. Each phase ends with a **Phase gate** (must pass before mov
 - **Gate:** `pytest` green; `uvicorn app.main:app` serves `/docs`; legacy Streamlit still runs (optional).
 
 ### Phase 2 — Authentication, authorisation, privacy
-- ☐ Sign-up/login with email **or phone + OTP** (OTP provider behind an interface; dev mode prints OTP to console). Passwords hashed with Argon2id.
-- ☐ JWT access (15 min) + refresh (30 days, rotating, revocable) in httpOnly, Secure, SameSite=Lax cookies; CSRF protection for cookie auth.
-- ☐ Role-based access via `CareLink`: owner / caregiver (read + receive alerts) / viewer (read-only). Every endpoint checks the link.
-- ☐ **Family invites:** owner generates a one-time invite link / QR code (expires in 24 h, single use) instead of the guessable family code. Keep the legacy `family_code` only as a migration path.
-- ☐ Rate limiting on auth + scan endpoints; account lockout/back-off on repeated failures.
-- ☐ Consent screen at first run (what is stored, why, how to delete); consent timestamp stored.
-- ☐ Audit log for: login, family invite, data export, deletion, viewing by a caregiver.
-- ☐ Security headers (CSP, HSTS, X-Content-Type-Options, Referrer-Policy), CORS locked to configured origins.
-- ☐ Optional: encrypt sensitive columns (OCR raw text, doctor name) at rest with a key from env (Fernet).
-- ☐ Tests: authz matrix (owner/caregiver/viewer/stranger × every endpoint), token expiry/rotation, invite single-use.
+- [x] Sign-up/login with email **or phone + OTP** (OTP provider behind an interface; dev mode prints OTP to console). Passwords hashed with Argon2id.
+- [x] JWT access (15 min) + refresh (30 days, rotating, revocable) in httpOnly, Secure, SameSite=Lax cookies; CSRF protection for cookie auth.
+- [x] Role-based access via `CareLink`: owner / caregiver (read + receive alerts) / viewer (read-only). Every endpoint checks the link.
+- [x] **Family invites:** owner generates a one-time invite link / QR code (expires in 24 h, single use) instead of the guessable family code. Keep the legacy `family_code` only as a migration path.
+- [x] Rate limiting on auth + scan endpoints; account lockout/back-off on repeated failures.
+- [x] Consent screen at first run (what is stored, why, how to delete); consent timestamp stored.
+- [x] Audit log for: login, family invite, data export, deletion, viewing by a caregiver.
+- [x] Security headers (CSP, HSTS, X-Content-Type-Options, Referrer-Policy), CORS locked to configured origins.
+- [x] Optional: encrypt sensitive columns (OCR raw text, doctor name) at rest with a key from env (Fernet).
+- [x] Tests: authz matrix (owner/caregiver/viewer/stranger × every endpoint), token expiry/rotation, invite single-use.
 - **Gate:** a stranger can never read another patient's data; security tests green.
 
 ### Phase 3 — PWA frontend foundation

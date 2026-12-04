@@ -4,10 +4,11 @@ import json
 import uuid
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 from sqlalchemy.orm import Session
 
 from app.auth.deps import get_current_user, require_patient_access
+from app.auth.security import decrypt_sensitive, encrypt_sensitive, limiter
 from app.core import extractor
 from app.database import SessionLocal, get_db
 from app.models import Medicine, Prescription, ScanJob, User
@@ -27,7 +28,7 @@ def _run_job_sync(job_id: str, slot_times: dict | None) -> None:
         job.status = "processing"
         db.commit()
         res = ocr_service.run_ocr_pipeline(job.image_path, mode=job.mode, slot_times=slot_times)
-        job.raw_text = res["raw_text"]
+        job.raw_text = encrypt_sensitive(res["raw_text"])
         job.word_boxes_json = json.dumps(res["word_boxes"])
         job.draft_json = json.dumps(
             {
@@ -75,7 +76,7 @@ def _job_to_out(job: ScanJob) -> ScanJobOut:
         patient_id=job.patient_id,
         status=job.status,
         mode=job.mode,
-        raw_text=job.raw_text,
+        raw_text=decrypt_sensitive(job.raw_text),
         doctor=draft.get("doctor", ""),
         rx_date=draft.get("rx_date", ""),
         followup_days=draft.get("followup_days"),
@@ -89,7 +90,9 @@ def _job_to_out(job: ScanJob) -> ScanJobOut:
 
 
 @router.post("/scans", response_model=ScanJobOut, status_code=status.HTTP_202_ACCEPTED)
+@limiter.limit("20/minute")
 async def upload_scan(
+    request: Request,
     patient_id: int = Form(...),
     mode: str = Form("rules"),
     async_ocr: bool = Form(False),
@@ -165,7 +168,7 @@ def confirm_scan(
     kept_path = job.image_path if body.keep_image else None
     rx = Prescription(
         patient_id=patient.id,
-        doctor=body.doctor.strip() or None,
+        doctor=encrypt_sensitive(body.doctor.strip() or None),
         rx_date=rx_date_iso,
         followup_days=body.followup_days,
         image_path=kept_path,
@@ -227,7 +230,7 @@ def confirm_scan(
     return PrescriptionOut(
         id=rx.id,
         patient_id=rx.patient_id,
-        doctor=rx.doctor,
+        doctor=decrypt_sensitive(rx.doctor),
         rx_date=rx.rx_date,
         followup_days=rx.followup_days,
         extraction_mode=rx.extraction_mode,

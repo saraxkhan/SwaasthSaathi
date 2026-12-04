@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth.deps import get_current_user, require_patient_access
+from app.auth.security import decrypt_sensitive
 from app.database import get_db
 from app.models import AuditLog, CareLink, Medicine, Patient, Prescription, User
 from app.schemas import (
@@ -100,7 +101,7 @@ def get_patient(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    p, link = require_patient_access(patient_id, user, db)
+    p, link = require_patient_access(patient_id, user, db, audit_action="caregiver_view_today")
     return _patient_to_out(p, link.role)
 
 
@@ -153,7 +154,7 @@ def list_prescriptions(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    p, link = require_patient_access(patient_id, user, db)
+    p, link = require_patient_access(patient_id, user, db, audit_action="caregiver_view_today")
     rxs = db.scalars(
         select(Prescription).where(Prescription.patient_id == p.id).order_by(Prescription.id.desc())
     ).all()
@@ -168,7 +169,7 @@ def list_prescriptions(
             PrescriptionOut(
                 id=r.id,
                 patient_id=r.patient_id,
-                doctor=r.doctor,
+                doctor=decrypt_sensitive(r.doctor),
                 rx_date=r.rx_date,
                 followup_days=r.followup_days,
                 extraction_mode=r.extraction_mode,
@@ -239,7 +240,7 @@ def get_today(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    p, link = require_patient_access(patient_id, user, db)
+    p, link = require_patient_access(patient_id, user, db, audit_action="caregiver_view_today")
     data = schedule_service.get_today_schedule(db, p)
     if link.role != "owner" and not link.share_medicine_names:
         for d in data["doses"]:
@@ -256,7 +257,7 @@ def get_schedule_range(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    p, link = require_patient_access(patient_id, user, db)
+    p, link = require_patient_access(patient_id, user, db, audit_action="caregiver_view_today")
     today_d = schedule_service.patient_now(p).date()
     start_d = from_date or (today_d - timedelta(days=6))
     end_d = to_date or today_d

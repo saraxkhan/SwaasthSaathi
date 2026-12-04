@@ -73,6 +73,27 @@ def isolated_db(monkeypatch):
 
 @pytest_asyncio.fixture
 async def client(isolated_db) -> AsyncGenerator[httpx.AsyncClient, None]:
+    """Authenticated client with a signed-up test user (cookies + CSRF header)."""
+    app, _session_cls, _upload_dir = isolated_db
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as ac:
+        r = await ac.post(
+            "/api/v1/auth/signup",
+            json={
+                "email": "owner@example.com",
+                "password": "StrongPassword123!",
+                "full_name": "Test Owner",
+                "consent_accepted": True,
+            },
+        )
+        assert r.status_code == 201
+        csrf = r.json()["csrf_token"]
+        ac.headers["X-CSRF-Token"] = csrf
+        yield ac
+
+
+@pytest_asyncio.fixture
+async def anon_client(isolated_db) -> AsyncGenerator[httpx.AsyncClient, None]:
     app, _session_cls, _upload_dir = isolated_db
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as ac:
