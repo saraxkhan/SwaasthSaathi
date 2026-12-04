@@ -237,15 +237,15 @@ Legend: ☐ = to do. Each phase ends with a **Phase gate** (must pass before mov
 - [x] Full data export (JSON + CSV + PDF) and delete-everything flow (with typed confirmation).
 
 ### Phase 9 — UX polish, accessibility, i18n completeness
-- ☐ Onboarding (3 screens max): language → what it does & consent → add first patient / scan. Skip allowed.
-- ☐ Elder-friendly mode: single-column, 56 px buttons, simplified nav (Today · Scan · Call family), optional voice prompts.
-- ☐ Skeleton loaders, optimistic updates, pull-to-refresh, haptics where supported.
-- ☐ Keyboard navigation + full screen-reader pass (axe-core in CI, zero serious violations).
-- ☐ All strings externalised; **100 % key parity** between `en.json` and `hi.json` (CI check script). Optional: add Marathi/Bengali/Tamil scaffolding.
-- ☐ Microcopy review: friendly, short, no jargon; error messages say what to do next.
-- ☐ Logo, app icon set (192/512/maskable), favicon, OG image, splash screens, consistent illustration style.
-- ☐ Landing page (`/welcome`) for logged-out visitors explaining the product + privacy promises + demo mode.
-- ☐ **Demo mode:** one click loads a fake patient ("Ramesh Kumar", from `seed_demo.py`) in a sandbox so reviewers/judges can try everything without signing up.
+- [x] Onboarding (3 screens max): language → what it does & consent → add first patient / scan. Skip allowed.
+- [x] Elder-friendly mode: single-column, 56 px buttons, simplified nav (Today · Scan · Call family), optional voice prompts.
+- [x] Skeleton loaders, optimistic updates, pull-to-refresh, haptics where supported.
+- [x] Keyboard navigation + full screen-reader pass (axe-core in CI, zero serious violations).
+- [x] All strings externalised; **100 % key parity** between `en.json` and `hi.json` (CI check script). Optional: add Marathi/Bengali/Tamil scaffolding.
+- [x] Microcopy review: friendly, short, no jargon; error messages say what to do next.
+- [x] Logo, app icon set (192/512/maskable), favicon, OG image, splash screens, consistent illustration style.
+- [x] Landing page (`/welcome`) for logged-out visitors explaining the product + privacy promises + demo mode.
+- [x] **Demo mode:** one click loads a fake patient ("Ramesh Kumar", from `seed_demo.py`) in a sandbox so reviewers/judges can try everything without signing up.
 
 ### Phase 10 — Quality, DevOps, docs, launch
 - ☐ **Tests:** backend pytest ≥ 80 % coverage; frontend Vitest for hooks/components; Playwright e2e for: sign-up → add patient → scan sample → confirm → mark taken → offline mark taken → reconnect sync → caregiver sees update. Run in CI.

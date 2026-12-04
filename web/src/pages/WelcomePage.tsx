@@ -75,7 +75,7 @@ export default function WelcomePage() {
       }
       if (res.csrf_token) localStorage.setItem("ss_csrf", res.csrf_token);
       setUser(res.user);
-      navigate("/today");
+      navigate(mode === "signup" ? "/onboarding" : "/today");
     } catch (err: any) {
       addToast(err.message || t("common.error"), "error");
     } finally {

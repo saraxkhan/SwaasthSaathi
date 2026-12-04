@@ -322,3 +322,112 @@ def update_me(
     db.commit()
     db.refresh(user)
     return _user_dict(user)
+
+
+@router.post("/demo")
+def start_demo_session(
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_db),
+):
+    """One-click sandboxed demo account loading 'Ramesh Kumar' without signing up."""
+    from datetime import date
+
+    from app.core import extractor
+    from app.models import CareLink, DoseEvent, Medicine, Patient, Prescription, Vital
+    from app.services import schedule_service
+    from make_sample import LINES
+
+    demo_email = "demo@swasthsaathi.local"
+    user = db.scalar(select(User).where(User.email == demo_email))
+    if not user:
+        user = User(
+            email=demo_email,
+            full_name="Ramesh Kumar (Demo)",
+            preferred_lang="en",
+            consent_accepted_at=utcnow(),
+            is_active=True,
+            is_demo=True,
+        )
+        db.add(user)
+        db.flush()
+
+    link = db.scalar(select(CareLink).where(CareLink.user_id == user.id))
+    if link:
+        patient_id = link.patient_id
+    else:
+        p = Patient(name="Ramesh Kumar", age=62, family_code="RK62", timezone="Asia/Kolkata")
+        db.add(p)
+        db.flush()
+        db.add(CareLink(user_id=user.id, patient_id=p.id, role="owner"))
+
+        start_d = (date.today() - timedelta(days=13)).isoformat()
+        parsed = extractor.parse_prescription("\n".join(LINES))
+        rx = Prescription(
+            patient_id=p.id,
+            doctor=parsed.get("doctor") or "Dr. Anil Verma",
+            rx_date=parsed.get("date") or start_d,
+            followup_days=parsed.get("followup_days") or 14,
+            raw_text="\n".join(LINES),
+            extraction_mode="rules",
+        )
+        db.add(rx)
+        db.flush()
+
+        today_iso = date.today().isoformat()
+        for m in parsed["medicines"]:
+            med = Medicine(
+                prescription_id=rx.id,
+                name=m["name"],
+                generic_name=m["name"],
+                dose=m["dose"],
+                times_csv=",".join(m["times"]),
+                food=m["food"],
+                duration_days=m["duration_days"],
+                start_date=start_d,
+                confidence=95.0,
+                needs_check=False,
+            )
+            db.add(med)
+            db.flush()
+            if "08:00" in m["times"]:
+                db.add(
+                    DoseEvent(
+                        patient_id=p.id,
+                        medicine_id=med.id,
+                        scheduled_date=today_iso,
+                        scheduled_time="08:00",
+                        scheduled_at=utcnow().replace(hour=8, minute=0, second=0, microsecond=0),
+                        status="taken",
+                        acted_at=utcnow(),
+                    )
+                )
+
+        db.add(
+            Vital(
+                patient_id=p.id,
+                vital_type="bp",
+                value_primary=128,
+                value_secondary=82,
+                unit="mmHg",
+                context="resting",
+                target_min=90,
+                target_max=135,
+            )
+        )
+        db.commit()
+        schedule_service.ensure_dose_events_for_date(db, p, date.today())
+        patient_id = p.id
+
+    db.add(
+        AuditLog(
+            user_id=user.id,
+            patient_id=patient_id,
+            action="demo_session",
+            ip_address=request.client.host if request.client else "",
+        )
+    )
+    db.commit()
+    session_payload = _issue_session(response, db, user)
+    session_payload["patient_id"] = patient_id
+    return session_payload

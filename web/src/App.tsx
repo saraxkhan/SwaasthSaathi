@@ -8,6 +8,7 @@ import { ToastContainer } from "./components/ToastContainer";
 import { useAppStore } from "./store/useAppStore";
 
 const WelcomePage = lazy(() => import("./pages/WelcomePage"));
+const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
 const TodayPage = lazy(() => import("./pages/TodayPage"));
 const ScanPage = lazy(() => import("./pages/ScanPage"));
 const TimelinePage = lazy(() => import("./pages/TimelinePage"));
@@ -53,6 +54,7 @@ export function App() {
               <Route path="/welcome" element={<WelcomePage />} />
               <Route path="/invite/:token" element={<InviteAcceptPage />} />
               <Route element={<AuthGuard />}>
+                <Route path="/onboarding" element={<OnboardingPage />} />
                 <Route path="/" element={<Layout />}>
                   <Route index element={<Navigate to="/today" replace />} />
                   <Route path="today" element={<TodayPage />} />

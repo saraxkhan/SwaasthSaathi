@@ -11,6 +11,7 @@ import {
   HelpCircle,
   MessageCircle,
   PauseCircle,
+  RefreshCw,
   SkipForward,
   Sparkles,
   Undo2,
@@ -70,7 +71,7 @@ export default function TodayPage() {
   });
   const patientId = activePatientId || patients?.[0]?.id;
 
-  const { data: todayData, isLoading } = useQuery({
+  const { data: todayData, isLoading, isFetching, refetch } = useQuery({
     queryKey: ["today", patientId],
     enabled: Boolean(patientId),
     queryFn: async () => {
@@ -119,11 +120,26 @@ export default function TodayPage() {
     if (action === "take" && typeof navigator !== "undefined" && "vibrate" in navigator) {
       navigator.vibrate?.([80]);
     }
-    const res = await sendDoseAction(doseEventId, action, { reason });
-    if (res.offlineQueued) {
-      pushToast("Saved offline — will sync automatically when online.", "warning");
-    } else if (action === "take") {
-      pushToast("Dose marked taken.", "success");
+    // Optimistic UI update
+    const prev = qc.getQueryData<any>(["today", patientId]);
+    if (prev?.doses) {
+      const nextStatus =
+        action === "take" ? "taken" : action === "skip" ? "skipped" : action === "snooze" ? "snoozed" : "due now";
+      qc.setQueryData(["today", patientId], {
+        ...prev,
+        doses: prev.doses.map((d: any) => (d.dose_event_id === doseEventId ? { ...d, status: nextStatus } : d))
+      });
+    }
+    try {
+      const res = await sendDoseAction(doseEventId, action, { reason });
+      if (res.offlineQueued) {
+        pushToast("Saved offline — will sync automatically when online.", "warning");
+      } else if (action === "take") {
+        pushToast("Dose marked taken.", "success");
+      }
+    } catch (err: any) {
+      if (prev) qc.setQueryData(["today", patientId], prev);
+      pushToast(err.message || t("common.error"), "error");
     }
     setSkipModalDoseId(null);
     qc.invalidateQueries({ queryKey: ["today", patientId] });
@@ -159,7 +175,18 @@ export default function TodayPage() {
     return g;
   }, [doses]);
 
-  if (!patientId && !isLoading) {
+  if (isLoading) {
+    return (
+      <div className="space-y-4" aria-busy="true" aria-label={t("common.loading")}>
+        <div className="h-8 w-48 rounded-xl bg-slate-200 dark:bg-slate-800 animate-pulse" />
+        <div className="h-36 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse" />
+        <div className="h-24 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse" />
+        <div className="h-24 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse" />
+      </div>
+    );
+  }
+
+  if (!patientId) {
     return (
       <section className="rounded-2xl border border-[var(--ss-border)] bg-[var(--ss-surface)] p-6 text-center">
         <h1 className="text-xl font-bold">{t("today.title")}</h1>
@@ -193,6 +220,14 @@ export default function TodayPage() {
           )}
         </div>
         <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => refetch()}
+            aria-label="Refresh schedule"
+            className="touch-target p-2 rounded-xl border border-[var(--ss-border)] text-slate-600 dark:text-slate-300"
+          >
+            <RefreshCw className={`w-4 h-4 ${isFetching ? "animate-spin" : ""}`} aria-hidden="true" />
+          </button>
           <svg className="w-14 h-14 -rotate-90" viewBox="0 0 60 60" aria-label={`Adherence ${pct}%`}>
             <circle cx="30" cy="30" r="24" fill="none" stroke="currentColor" strokeWidth="6" className="text-slate-200 dark:text-slate-700" />
             <circle
