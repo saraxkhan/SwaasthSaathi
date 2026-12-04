@@ -81,7 +81,7 @@ Known issues the agent must verify and fix:
 - [ ] Only ~30 medicines in `KNOWN_MEDICINES`. Expand (Phase 4).
 - [x] `README` says "32 tests" — recount and keep the number accurate.
 - [x] `requirements.txt` has no pinned versions. Pin them.
-- [ ] `database` access is raw `sqlite3` with global connection per Streamlit run — add migrations (Alembic) and context-managed sessions for the API.
+- [x] `database` access is raw `sqlite3` with global connection per Streamlit run — add migrations (Alembic) and context-managed sessions for the API.
 
 ---
 
@@ -137,10 +137,10 @@ Legend: ☐ = to do. Each phase ends with a **Phase gate** (must pass before mov
 - **Gate:** all original tests green; lint clean; CI green.
 
 ### Phase 1 — Backend API (FastAPI) wrapping the existing core
-- ☐ Create `backend/` per architecture. Move/wrap core modules into `app/core/` keeping function signatures so old tests still import them (leave thin compatibility shims at repo root if needed).
-- ☐ SQLAlchemy models: `User`, `Patient`, `CareLink` (user↔patient with role: owner / caregiver / viewer), `Prescription`, `Medicine`, `DoseEvent` (status: scheduled/taken/missed/skipped/snoozed, `scheduled_at`, `acted_at`), `Reminder`, `Vital`, `PushSubscription`, `ScanJob`, `AuditLog`.
-- ☐ Alembic initial migration + a script to migrate the old `swasthsaathi.db` into the new schema (`scripts/migrate_legacy_db.py`).
-- ☐ REST endpoints (all under `/api/v1`, OpenAPI documented, typed responses):
+- [x] Create `backend/` per architecture. Move/wrap core modules into `app/core/` keeping function signatures so old tests still import them (leave thin compatibility shims at repo root if needed).
+- [x] SQLAlchemy models: `User`, `Patient`, `CareLink` (user↔patient with role: owner / caregiver / viewer), `Prescription`, `Medicine`, `DoseEvent` (status: scheduled/taken/missed/skipped/snoozed, `scheduled_at`, `acted_at`), `Reminder`, `Vital`, `PushSubscription`, `ScanJob`, `AuditLog`.
+- [x] Alembic initial migration + a script to migrate the old `swasthsaathi.db` into the new schema (`scripts/migrate_legacy_db.py`).
+- [x] REST endpoints (all under `/api/v1`, OpenAPI documented, typed responses):
   - `POST /scans` (multipart image → returns `ScanJob` with extracted draft)
   - `GET /scans/{id}`; `POST /scans/{id}/confirm` (user-edited payload → saves prescription + medicines + schedules doses)
   - `GET/POST/PATCH/DELETE /patients`, `/patients/{id}/prescriptions`, `/medicines/{id}`
@@ -152,9 +152,9 @@ Legend: ☐ = to do. Each phase ends with a **Phase gate** (must pass before mov
   - `GET /patients/{id}/export?format=csv|json|pdf`
   - `DELETE /me` (delete account + all data), `GET /me/export`
   - `GET /health`, `GET /version`
-- ☐ Image upload hardening: max 10 MB, MIME sniffing (not just extension), re-encode with Pillow to strip EXIF/GPS, random filenames, store outside web root, auto-delete originals after N days (configurable; default: delete after confirmation unless user opts to keep).
-- ☐ Run OCR in a threadpool / background task so the API stays responsive; return `202 + job id` for large images, poll or SSE for completion.
-- ☐ Port `tests.py` to `backend/tests/` (pytest) and add API tests with `httpx.AsyncClient` (≥ 80 % coverage on `api/` and `services/`).
+- [x] Image upload hardening: max 10 MB, MIME sniffing (not just extension), re-encode with Pillow to strip EXIF/GPS, random filenames, store outside web root, auto-delete originals after N days (configurable; default: delete after confirmation unless user opts to keep).
+- [x] Run OCR in a threadpool / background task so the API stays responsive; return `202 + job id` for large images, poll or SSE for completion.
+- [x] Port `tests.py` to `backend/tests/` (pytest) and add API tests with `httpx.AsyncClient` (≥ 80 % coverage on `api/` and `services/`).
 - **Gate:** `pytest` green; `uvicorn app.main:app` serves `/docs`; legacy Streamlit still runs (optional).
 
 ### Phase 2 — Authentication, authorisation, privacy
