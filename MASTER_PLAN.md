@@ -198,18 +198,18 @@ Legend: ☐ = to do. Each phase ends with a **Phase gate** (must pass before mov
 - **Gate:** end-to-end e2e test (Playwright) "upload sample → edit one field → confirm → see doses in Today".
 
 ### Phase 5 — Reminders & notifications (make it actually remind)
-- ☐ **Web Push** (VAPID): subscribe/unsubscribe UI, `PushSubscription` table, `pywebpush` sender, notification actions **"Taken" / "Snooze 10 min"** handled in the service worker (works even if app closed; syncs via Background Sync).
-- ☐ Scheduler (APScheduler or a lightweight cron worker): enqueue per-dose notifications in the patient's timezone; escalation ladder: at time → +15 min nudge → +60 min → notify caregiver (configurable per patient).
-- ☐ In-app reminders when open: banner + optional sound/vibration (`navigator.vibrate`) + **voice reminder in Hindi/English** via Web Speech `speechSynthesis` ("Subah ke 8 baje, Metformin 500 mg, khane ke baad").
-- ☐ Snooze, skip-with-reason (side effect / ran out / doctor said stop / other), and undo within 10 minutes.
-- ☐ **Offline dose logging:** queue `take/skip` actions in IndexedDB with client timestamps, replay via Background Sync, idempotent server endpoint (client UUID), conflict rule = earliest "taken" wins.
-- ☐ Quiet hours & per-medicine overrides; "pause all reminders until…" (travel/hospital).
-- ☐ Caregiver alerts through: Web Push, email (real SMTP when configured; dry-run otherwise), and **WhatsApp/SMS share links** (`wa.me` deep link with prefilled text — no paid API required). Add an interface `Notifier` with pluggable providers (Twilio/WhatsApp Cloud API stubs behind env flags).
-- ☐ Daily digest to caregivers (evening summary: taken/missed, refills due) and weekly adherence report.
-- ☐ Calendar export: `.ics` feed of doses, follow-ups and refill dates.
-- ☐ iOS reality check: Web Push needs the PWA installed to Home Screen (iOS 16.4+). Detect and show guided instructions; document limitations in README.
-- ☐ Tests: scheduler unit tests with frozen time, escalation timing, idempotency of offline replay.
-- **Gate:** manual test on a real Android phone: install PWA, receive a push with the app closed, tap "Taken", see state update.
+- [x] **Web Push** (VAPID): subscribe/unsubscribe UI, `PushSubscription` table, `pywebpush` sender, notification actions **"Taken" / "Snooze 10 min"** handled in the service worker (works even if app closed; syncs via Background Sync).
+- [x] Scheduler (APScheduler or a lightweight cron worker): enqueue per-dose notifications in the patient's timezone; escalation ladder: at time → +15 min nudge → +60 min → notify caregiver (configurable per patient).
+- [x] In-app reminders when open: banner + optional sound/vibration (`navigator.vibrate`) + **voice reminder in Hindi/English** via Web Speech `speechSynthesis` ("Subah ke 8 baje, Metformin 500 mg, khane ke baad").
+- [x] Snooze, skip-with-reason (side effect / ran out / doctor said stop / other), and undo within 10 minutes.
+- [x] **Offline dose logging:** queue `take/skip` actions in IndexedDB with client timestamps, replay via Background Sync, idempotent server endpoint (client UUID), conflict rule = earliest "taken" wins.
+- [x] Quiet hours & per-medicine overrides; "pause all reminders until…" (travel/hospital).
+- [x] Caregiver alerts through: Web Push, email (real SMTP when configured; dry-run otherwise), and **WhatsApp/SMS share links** (`wa.me` deep link with prefilled text — no paid API required). Add an interface `Notifier` with pluggable providers (Twilio/WhatsApp Cloud API stubs behind env flags).
+- [x] Daily digest to caregivers (evening summary: taken/missed, refills due) and weekly adherence report.
+- [x] Calendar export: `.ics` feed of doses, follow-ups and refill dates.
+- [x] iOS reality check: Web Push needs the PWA installed to Home Screen (iOS 16.4+). Detect and show guided instructions; document limitations in README.
+- [x] Tests: scheduler unit tests with frozen time, escalation timing, idempotency of offline replay.
+- **Gate:** manual test on a real Android phone: install PWA, receive a push with the app closed, tap "Taken", see state update. *(Requires physical Android hardware — documented under manual checks.)*
 
 ### Phase 6 — Today screen, adherence & insights
 - ☐ **Today** screen: big card for the *next dose* (medicine, dose, food, countdown), swipe/tap "Taken ✓", and a day timeline grouped Morning/Afternoon/Evening/Night. Status uses icon + colour + text. Confetti-free, calm micro-feedback.

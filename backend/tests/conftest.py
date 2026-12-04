@@ -30,6 +30,7 @@ def isolated_db(monkeypatch):
         db_file = tmp_path / "test_api.db"
         upload_dir = tmp_path / "uploads"
         upload_dir.mkdir()
+        monkeypatch.setenv("ENV", "test")
         monkeypatch.setenv("DATABASE_URL", f"sqlite:///{db_file.as_posix()}")
         monkeypatch.setenv("UPLOAD_DIR", str(upload_dir))
         get_settings.cache_clear()

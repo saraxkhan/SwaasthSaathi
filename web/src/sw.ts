@@ -111,3 +111,16 @@ self.addEventListener("notificationclick", (event) => {
     })
   );
 });
+
+// Background Sync replay trigger for offline dose queue
+self.addEventListener("sync", (event: any) => {
+  if (event.tag === "ss-dose-sync") {
+    event.waitUntil(
+      self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
+        for (const client of clients) {
+          client.postMessage({ type: "SS_REPLAY_OFFLINE_QUEUE" });
+        }
+      })
+    );
+  }
+});

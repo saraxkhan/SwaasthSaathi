@@ -7,10 +7,11 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app import __version__
-from app.api import auth, doses, family, health, me, patients, scans
+from app.api import auth, doses, family, health, me, patients, push, scans
 from app.auth.security import limiter
 from app.config import get_settings
 from app.database import init_db
+from app.workers.scheduler import start_scheduler, stop_scheduler
 
 
 def create_app() -> FastAPI:
@@ -19,7 +20,12 @@ def create_app() -> FastAPI:
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
         init_db()
-        yield
+        if settings.env != "test":
+            start_scheduler()
+        try:
+            yield
+        finally:
+            stop_scheduler()
 
     application = FastAPI(
         title="SwasthSaathi API",
@@ -64,6 +70,7 @@ def create_app() -> FastAPI:
     application.include_router(scans.router, prefix=prefix)
     application.include_router(doses.router, prefix=prefix)
     application.include_router(family.router, prefix=prefix)
+    application.include_router(push.router, prefix=prefix)
     application.include_router(me.router, prefix=prefix)
 
     return application
