@@ -1,4 +1,5 @@
 from app.models.models import (
+    Appointment,
     AuditLog,
     CareInvite,
     CareLink,
@@ -17,6 +18,7 @@ from app.models.models import (
 )
 
 __all__ = [
+    "Appointment",
     "AuditLog",
     "CareInvite",
     "CareLink",

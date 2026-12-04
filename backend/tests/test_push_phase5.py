@@ -2,8 +2,7 @@
 from datetime import datetime, timedelta, timezone
 
 import pytest
-
-from app.models import AuditLog, CareLink, DoseEvent, Medicine, Patient, Prescription, Reminder, User
+from app.models import CareLink, DoseEvent, Medicine, Patient, Prescription, Reminder, User
 from app.services import push_service
 from app.workers.scheduler import run_caregiver_digest, run_nightly_missed_job, run_reminder_tick
 

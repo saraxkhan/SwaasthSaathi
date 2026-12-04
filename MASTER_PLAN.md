@@ -212,13 +212,13 @@ Legend: ☐ = to do. Each phase ends with a **Phase gate** (must pass before mov
 - **Gate:** manual test on a real Android phone: install PWA, receive a push with the app closed, tap "Taken", see state update. *(Requires physical Android hardware — documented under manual checks.)*
 
 ### Phase 6 — Today screen, adherence & insights
-- ☐ **Today** screen: big card for the *next dose* (medicine, dose, food, countdown), swipe/tap "Taken ✓", and a day timeline grouped Morning/Afternoon/Evening/Night. Status uses icon + colour + text. Confetti-free, calm micro-feedback.
-- ☐ Adherence dashboard: daily ring, 7/30/90-day trend chart, per-medicine adherence, current streak and best streak, "most missed time of day".
-- ☐ Show the **missed-dose risk** from `risk.py` as a gentle "Extra reminder suggested" chip (keep the current wording: it is a reminder aid, not medical advice). Add "How this works" sheet that states: trained on simulated data, personalised from your own log, may be wrong.
-- ☐ Weekly calendar heatmap (taken / partial / missed).
-- ☐ Refill tracker: pills-remaining estimate from duration and logged doses, "Order refill" button that opens a user-configured pharmacy link or a prefilled WhatsApp message to their chemist (no payment/ordering integration).
-- ☐ Follow-up appointments: due date from prescription, add custom appointments, reminders, `.ics` export.
-- ☐ Empty states with clear next actions on every screen.
+- [x] **Today** screen: big card for the *next dose* (medicine, dose, food, countdown), swipe/tap "Taken ✓", and a day timeline grouped Morning/Afternoon/Evening/Night. Status uses icon + colour + text. Confetti-free, calm micro-feedback.
+- [x] Adherence dashboard: daily ring, 7/30/90-day trend chart, per-medicine adherence, current streak and best streak, "most missed time of day".
+- [x] Show the **missed-dose risk** from `risk.py` as a gentle "Extra reminder suggested" chip (keep the current wording: it is a reminder aid, not medical advice). Add "How this works" sheet that states: trained on simulated data, personalised from your own log, may be wrong.
+- [x] Weekly calendar heatmap (taken / partial / missed).
+- [x] Refill tracker: pills-remaining estimate from duration and logged doses, "Order refill" button that opens a user-configured pharmacy link or a prefilled WhatsApp message to their chemist (no payment/ordering integration).
+- [x] Follow-up appointments: due date from prescription, add custom appointments, reminders, `.ics` export.
+- [x] Empty states with clear next actions on every screen.
 
 ### Phase 7 — Family & caregiver experience
 - ☐ Caregiver home: list of linked patients with today's status chips (on track / needs attention), tap through to detail.

@@ -3,13 +3,14 @@ import json
 from datetime import date, datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth.deps import get_current_user, require_patient_access
 from app.auth.security import decrypt_sensitive
 from app.database import get_db
-from app.models import AuditLog, CareLink, Medicine, Patient, Prescription, User
+from app.models import Appointment, AuditLog, CareLink, Medicine, Patient, Prescription, User
 from app.schemas import (
     AdherenceOut,
     FollowupAlertOut,
@@ -341,6 +342,38 @@ def get_followups(
     p, _link = require_patient_access(patient_id, user, db)
     _, followups = schedule_service.get_refills_and_followups(db, p)
     return [FollowupAlertOut(**f) for f in followups]
+
+
+class AppointmentIn(BaseModel):
+    doctor: str
+    due_on: str
+    notes: str = ""
+
+
+@router.post("/patients/{patient_id}/followups", response_model=FollowupAlertOut, status_code=status.HTTP_201_CREATED)
+def add_custom_followup(
+    patient_id: int,
+    body: AppointmentIn,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    p, _link = require_patient_access(patient_id, user, db, allowed_roles=("owner",))
+    from app.core import extractor
+
+    norm_date = extractor.normalize_date(body.due_on)
+    if not norm_date:
+        raise HTTPException(status_code=400, detail="Invalid date format (use YYYY-MM-DD or DD/MM/YYYY)")
+    appt = Appointment(patient_id=p.id, doctor=body.doctor.strip(), due_on=norm_date, notes=body.notes.strip())
+    db.add(appt)
+    db.commit()
+    db.refresh(appt)
+    today_d = schedule_service.patient_now(p).date()
+    return FollowupAlertOut(
+        prescription_id=100000 + appt.id,
+        doctor=appt.doctor,
+        due_on=appt.due_on,
+        days_left=(date.fromisoformat(appt.due_on) - today_d).days,
+    )
 
 
 @router.get("/patients/{patient_id}/export")

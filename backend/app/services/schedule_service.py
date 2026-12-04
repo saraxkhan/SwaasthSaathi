@@ -12,7 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core import extractor, risk
-from app.models import DoseEvent, Medicine, Patient, Prescription
+from app.models import Appointment, DoseEvent, Medicine, Patient, Prescription
 
 
 @lru_cache(maxsize=1)
@@ -399,6 +399,19 @@ def get_refills_and_followups(
                     "days_left": (due - today_d).days,
                 }
             )
+    appts = db.scalars(
+        select(Appointment).where(Appointment.patient_id == patient.id).order_by(Appointment.due_on)
+    ).all()
+    for a in appts:
+        due = date.fromisoformat(a.due_on)
+        followups.append(
+            {
+                "prescription_id": 100000 + a.id,
+                "doctor": a.doctor,
+                "due_on": a.due_on,
+                "days_left": (due - today_d).days,
+            }
+        )
     return refills, followups
 
 
