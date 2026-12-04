@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwasthSaathi — Offline</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; display: grid; place-items: center; min-height: 100vh; }
+      .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; max-width: 420px; text-align: center; }
+      h1 { color: #0f766e; font-size: 1.5rem; margin-top: 0; }
+      button { min-height: 48px; padding: 12px 24px; background: #0f766e; color: #fff; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+      .disc { margin-top: 16px; font-size: 0.85rem; color: #475569; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>You are offline</h1>
+      <p>SwasthSaathi saved your recent schedule on this device. Reconnect to load new pages or sync dose logs.</p>
+      <button onclick="window.location.href='/'">Open cached app</button>
+      <p class="disc">SwasthSaathi organises your records and reminders. It does not give medical advice.</p>
+    </main>
+  </body>
+</html>

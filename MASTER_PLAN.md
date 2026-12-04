@@ -171,15 +171,15 @@ Legend: ☐ = to do. Each phase ends with a **Phase gate** (must pass before mov
 - **Gate:** a stranger can never read another patient's data; security tests green.
 
 ### Phase 3 — PWA frontend foundation
-- ☐ Scaffold `web/` (Vite + React + TS + Tailwind). Set up routing, TanStack Query, auth guard, error boundary, toast system.
-- ☐ Design system: tokens (colour, spacing, radius, type scale), light/dark theme, **"Large text" accessibility mode** (toggle 100 / 125 / 150 %), high-contrast option. Calm medical-friendly palette (teal/green primary), never red-only for status (use icon + text).
-- ☐ **Installability:** `manifest.webmanifest` (name, short_name, `display: standalone`, `start_url: /?source=pwa`, theme/background colours, maskable + any icons 192/512, shortcuts: "Scan prescription", "Today's doses"), iOS meta tags + apple-touch-icons, splash screens.
-- ☐ **Service worker** (Workbox via vite-plugin-pwa): precache app shell; runtime caching — stale-while-revalidate for GET API (`/today`, `/timeline`), network-first for auth, cache-first for static; offline fallback page; update flow ("New version available — Refresh").
-- ☐ **Custom install prompt:** capture `beforeinstallprompt`, show a friendly in-app "Install SwasthSaathi" banner (+ iOS "Add to Home Screen" instructions).
-- ☐ Online/offline indicator + "last synced" timestamp.
-- ☐ Bottom tab navigation (mobile): Today · Scan · Timeline · Family · Me. Sidebar on desktop.
-- ☐ App-wide i18n (`react-i18next`): English + Hindi complete; language switch persisted; Devanagari-friendly font (Noto Sans Devanagari) with `font-display: swap`; locale-aware dates/numbers.
-- ☐ Performance: route-level code splitting, image lazy-loading, bundle < 200 KB gzip for the initial route, fonts subset.
+- [x] Scaffold `web/` (Vite + React + TS + Tailwind). Set up routing, TanStack Query, auth guard, error boundary, toast system.
+- [x] Design system: tokens (colour, spacing, radius, type scale), light/dark theme, **"Large text" accessibility mode** (toggle 100 / 125 / 150 %), high-contrast option. Calm medical-friendly palette (teal/green primary), never red-only for status (use icon + text).
+- [x] **Installability:** `manifest.webmanifest` (name, short_name, `display: standalone`, `start_url: /?source=pwa`, theme/background colours, maskable + any icons 192/512, shortcuts: "Scan prescription", "Today's doses"), iOS meta tags + apple-touch-icons, splash screens.
+- [x] **Service worker** (Workbox via vite-plugin-pwa): precache app shell; runtime caching — stale-while-revalidate for GET API (`/today`, `/timeline`), network-first for auth, cache-first for static; offline fallback page; update flow ("New version available — Refresh").
+- [x] **Custom install prompt:** capture `beforeinstallprompt`, show a friendly in-app "Install SwasthSaathi" banner (+ iOS "Add to Home Screen" instructions).
+- [x] Online/offline indicator + "last synced" timestamp.
+- [x] Bottom tab navigation (mobile): Today · Scan · Timeline · Family · Me. Sidebar on desktop.
+- [x] App-wide i18n (`react-i18next`): English + Hindi complete; language switch persisted; Devanagari-friendly font (Noto Sans Devanagari) with `font-display: swap`; locale-aware dates/numbers.
+- [x] Performance: route-level code splitting, image lazy-loading, bundle < 200 KB gzip for the initial route, fonts subset.
 - **Gate:** `npm run build` passes; Lighthouse PWA audit passes ("installable"); app shell loads offline.
 
 ### Phase 4 — Scan & extraction experience (the hero feature)
