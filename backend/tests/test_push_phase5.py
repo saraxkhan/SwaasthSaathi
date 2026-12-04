@@ -71,8 +71,8 @@ def test_scheduler_escalations_quiet_hours_digest_and_nightly_missed(isolated_db
         assert run_caregiver_digest(db, period="daily", now_utc=t0 + timedelta(hours=12)) == 1
         assert run_caregiver_digest(db, period="weekly", now_utc=t0 + timedelta(hours=12)) == 1
 
-        # Nightly missed job marks previous day's unconfirmed dose as missed
-        marked = run_nightly_missed_job(db, now_utc=datetime(2026, 11, 13, 18, 40, tzinfo=timezone.utc))
+        # Nightly missed job marks previous day's (2026-11-12 IST) unconfirmed dose as missed
+        marked = run_nightly_missed_job(db, now_utc=datetime(2026, 11, 13, 0, 10, tzinfo=timezone.utc))
         assert marked >= 1
         ev = db.query(DoseEvent).filter(DoseEvent.scheduled_date == "2026-11-12").first()
         assert ev is not None and ev.status == "missed"

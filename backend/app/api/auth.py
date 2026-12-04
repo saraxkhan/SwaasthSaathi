@@ -212,7 +212,7 @@ def request_otp(
     db.commit()
     get_otp_provider().send_otp(ident, code)
     out: dict = {"sent": True, "expires_in_seconds": 600}
-    if get_settings().env == "development":
+    if get_settings().env in ("development", "test"):
         out["dev_otp"] = code
     return out
 

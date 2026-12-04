@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.auth.deps import get_current_user, require_patient_access
 from app.auth.security import generate_opaque_token, hash_token, limiter, utcnow
 from app.database import get_db
-from app.models import AuditLog, CareInvite, CareLink, Patient, User
+from app.models import AuditLog, CareInvite, CareLink, DoseEvent, Medicine, Patient, Prescription, User
 from app.services import schedule_service
 
 router = APIRouter(tags=["family"])
@@ -257,3 +257,103 @@ def caregiver_patients_overview(
         )
     db.commit()
     return items
+
+
+@router.get("/patients/{patient_id}/activity")
+def patient_activity_feed(
+    patient_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Recent activity feed (doses taken/missed/skipped, new prescriptions), respecting privacy."""
+    p, link = require_patient_access(patient_id, user, db, audit_action="caregiver_view_activity")
+    show_names = link.role == "owner" or link.share_medicine_names
+
+    events = db.scalars(
+        select(DoseEvent)
+        .where(DoseEvent.patient_id == p.id, DoseEvent.status != "scheduled")
+        .order_by(DoseEvent.scheduled_date.desc(), DoseEvent.scheduled_time.desc())
+        .limit(25)
+    ).all()
+    med_map = {
+        m.id: m.name
+        for m in db.scalars(
+            select(Medicine)
+            .join(Prescription, Medicine.prescription_id == Prescription.id)
+            .where(Prescription.patient_id == p.id)
+        ).all()
+    }
+    feed = []
+    for ev in events:
+        med_label = med_map.get(ev.medicine_id, "Medicine") if show_names else "Scheduled medicine"
+        feed.append(
+            {
+                "type": f"dose_{ev.status}",
+                "timestamp": (ev.acted_at or ev.scheduled_at).isoformat(),
+                "summary": f"{med_label} ({ev.scheduled_time}) — {ev.status}",
+            }
+        )
+
+    rxs = db.scalars(
+        select(Prescription)
+        .where(Prescription.patient_id == p.id)
+        .order_by(Prescription.id.desc())
+        .limit(10)
+    ).all()
+    for rx in rxs:
+        feed.append(
+            {
+                "type": "new_prescription",
+                "timestamp": rx.created_at.isoformat(),
+                "summary": f"Prescription saved ({rx.rx_date}, {len(rx.medicines)} medicine(s))",
+            }
+        )
+    feed.sort(key=lambda x: x["timestamp"], reverse=True)
+    return feed[:30]
+
+
+class EmergencyCardIn(BaseModel):
+    blood_group: str = ""
+    allergies: str = ""
+    emergency_contacts: str = ""
+    notes: str = ""
+
+
+@router.get("/patients/{patient_id}/emergency-card")
+def get_emergency_card(
+    patient_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    p, _ = require_patient_access(patient_id, user, db)
+    saved = json.loads(p.emergency_card_json) if p.emergency_card_json else {}
+    meds = db.scalars(
+        select(Medicine)
+        .join(Prescription, Medicine.prescription_id == Prescription.id)
+        .where(Prescription.patient_id == p.id, Medicine.paused.is_(False))
+    ).all()
+    return {
+        "patient_id": p.id,
+        "name": p.name,
+        "age": p.age,
+        "blood_group": saved.get("blood_group", ""),
+        "allergies": saved.get("allergies", ""),
+        "emergency_contacts": saved.get("emergency_contacts", ""),
+        "notes": saved.get("notes", ""),
+        "current_medicines": [f"{m.name} {m.dose}".strip() for m in meds],
+        "label": "self-reported",
+        "disclaimer": "Self-reported by patient/caregiver for quick reference. Confirm with a doctor.",
+    }
+
+
+@router.put("/patients/{patient_id}/emergency-card")
+def update_emergency_card(
+    patient_id: int,
+    body: EmergencyCardIn,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    p, _ = require_patient_access(patient_id, user, db, allowed_roles=("owner",))
+    p.emergency_card_json = json.dumps(body.model_dump())
+    db.commit()
+    return get_emergency_card(patient_id, user, db)

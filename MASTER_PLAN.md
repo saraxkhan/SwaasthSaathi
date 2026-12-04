@@ -221,13 +221,13 @@ Legend: ☐ = to do. Each phase ends with a **Phase gate** (must pass before mov
 - [x] Empty states with clear next actions on every screen.
 
 ### Phase 7 — Family & caregiver experience
-- ☐ Caregiver home: list of linked patients with today's status chips (on track / needs attention), tap through to detail.
-- ☐ Invite flow: link + QR + share sheet (`navigator.share`). Show pending/accepted invites; revoke access in one tap.
-- ☐ Per-caregiver notification preferences (what they get, when).
-- ☐ Gentle "nudge" button: caregiver sends a friendly reminder push to the patient ("Papa, have you taken your 2 pm tablet?").
-- ☐ Activity feed (taken/missed/refill/new prescription), with privacy toggle: patient decides what caregivers can see (names of medicines vs only "medicine taken").
-- ☐ Multiple patients per caregiver (e.g. both parents) and multiple caregivers per patient.
-- ☐ **Emergency card:** patient-editable card (name, age, blood group, allergies, current medicines auto-filled, emergency contacts) with a shareable QR and a lock-screen-friendly view. Data stays user-entered; label "self-reported".
+- [x] Caregiver home: list of linked patients with today's status chips (on track / needs attention), tap through to detail.
+- [x] Invite flow: link + QR + share sheet (`navigator.share`). Show pending/accepted invites; revoke access in one tap.
+- [x] Per-caregiver notification preferences (what they get, when).
+- [x] Gentle "nudge" button: caregiver sends a friendly reminder push to the patient ("Papa, have you taken your 2 pm tablet?").
+- [x] Activity feed (taken/missed/refill/new prescription), with privacy toggle: patient decides what caregivers can see (names of medicines vs only "medicine taken").
+- [x] Multiple patients per caregiver (e.g. both parents) and multiple caregivers per patient.
+- [x] **Emergency card:** patient-editable card (name, age, blood group, allergies, current medicines auto-filled, emergency contacts) with a shareable QR and a lock-screen-friendly view. Data stays user-entered; label "self-reported".
 
 ### Phase 8 — Health records extras (non-diagnostic)
 - ☐ Vitals log: blood pressure, blood sugar (fasting/post-meal), weight, SpO₂ — manual entry, charts over time, CSV export. Show values and trends only; **no interpretation, no "normal/abnormal" verdicts, no advice**. Optional doctor-set target ranges the *user* enters themselves.
