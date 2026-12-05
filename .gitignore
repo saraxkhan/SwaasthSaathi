@@ -1,8 +1,11 @@
-# Databases
+# Databases & Secrets
 *.db
+.env
+.env.local
 
-# Logs
+# Logs & Backups
 outbox.log
+backups/
 
 # Real patient data (never commit)
 real_rx/
@@ -10,7 +13,7 @@ real_rx/
 # Uploaded files
 uploads/
 
-# Python
+# Python / Test / Lint caches
 __pycache__/
 *.pyc
 *.pyo
@@ -19,6 +22,17 @@ dist/
 build/
 venv/
 .venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
+web/node_modules/
+web/dist/
+playwright-report/
+test-results/
 
 # Evaluation output (regenerable)
 eval_synth/

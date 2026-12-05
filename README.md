@@ -1,198 +1,176 @@
-# SwasthSaathi 🩺
+# SwasthSaathi
 
-**SwasthSaathi** (स्वास्थ साथी — "Health Companion") is a Python + Streamlit web app that turns a photo of a medical prescription into a structured health record, a daily medicine schedule, refill/follow-up alerts, and a family view.
+> **SwasthSaathi organises your records and reminders. It does not give medical advice. Confirm with your doctor or pharmacist.**
+>
+> *स्वास्थ्यसाथी आपके पर्चे और दवा याद दिलाने का समय व्यवस्थित रखता है। यह चिकित्सा सलाह नहीं देता है। कृपया अपने डॉक्टर या फार्मासिस्ट से पुष्टि करें।*
 
-> **Important:** SwasthSaathi is a record-keeping and reminder aid only. It does **not** give medical advice, diagnose, or recommend or change any medicine.
+**SwasthSaathi** is a mobile-first, installable **Progressive Web App (PWA)** + **FastAPI** prescription organiser, medication reminder companion, and caregiver dashboard built on top of our original Python OCR, ML, and missed-dose risk engine.
 
----
-
-## Features
-
-- **Prescription OCR** — Upload a prescription photo; Tesseract OCR + rule-based parsing extracts medicine names, doses, timings, food instructions, and duration.
-- **Fuzzy name correction** — Misspelt drug names are matched against a built-in dictionary.
-- **ML line classifier (hybrid mode)** — Optional TF-IDF + logistic regression classifier to separate medicine lines from non-medicine lines.
-- **Confidence flags** — Low-confidence or unknown names are flagged with `needs_check` for manual review before saving.
-- **Health timeline** — All past prescriptions are stored and browsable.
-- **Daily reminders** — Today's schedule with taken / due now / upcoming / missed status and adherence percentage.
-- **Refill & follow-up alerts** — Warnings when medicines are about to run out or a doctor follow-up is due.
-- **Family view** — Relatives can view the patient's schedule and adherence using a family code.
-- **Family email (dry-run)** — Missed-dose and refill updates can be emailed to family members (dry-run by default, writes to `outbox.log`).
-- **English / Hindi toggle** — UI labels and reminder text in English or Hindi.
+It turns a printed prescription photo into a reviewed health record, timezone-aware daily schedule, offline-capable dose tracker, refill & follow-up alerts, vitals & document vault, and permission-scoped family view.
 
 ---
 
-## Install
+## Mobile PWA Screenshots (Playwright headless Chromium, `390x844`)
 
-### Prerequisites
-
-- **Python 3.10+**
-- **Tesseract OCR** (the binary, not just the Python wrapper)
-
-### Tesseract installation
-
-| OS | Command |
-|---|---|
-| **Windows** | Download and install the [UB Mannheim build](https://github.com/UB-Mannheim/tesseract/wiki). The installer adds Tesseract to PATH. If not, set `TESSERACT_CMD` env variable. |
-| **Ubuntu/Debian** | `sudo apt install tesseract-ocr` |
-| **macOS** | `brew install tesseract` |
-
-### Python dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Verify installation
-
-```bash
-tesseract --version
-python -c "import pytesseract; print(pytesseract.get_tesseract_version())"
-```
-
----
-
-## Run the app
-
-```bash
-streamlit run app.py
-```
-
-The app uses `swasthsaathi.db` by default. Set the `SS_DB` environment variable to use a different database file:
-
-```bash
-# Windows
-set SS_DB=demo.db
-streamlit run app.py
-
-# Linux/macOS
-SS_DB=demo.db streamlit run app.py
-```
-
----
-
-## Demo data
-
-Seed a demo database with a sample patient, family members, and a parsed prescription:
-
-```bash
-python seed_demo.py
-set SS_DB=demo.db
-streamlit run app.py
-```
-
----
-
-## Tests
-
-```bash
-python tests.py
-```
-
-All tests should pass. The test suite covers:
-- Prescription text parsing (medicines, doses, timings, durations, follow-up)
-- OCR noise repair (`clean_line`)
-- Fuzzy name correction
-- End-to-end OCR on a synthetic image
-- Database operations (patient, family, prescription, dose logging)
-- Reminder schedule and adherence calculation
-- Refill alerts and follow-up detection
-- Email notifier (dry-run)
-- ML line classifier
-- OCR unit repair rules (ma→mg, 8D→BD, etc.)
-- Seed demo idempotency
-- i18n label coverage
-- Dose log CSV export (`export_dose_log_csv`) for risk model training
-- Named Entity Recognition (NER) token tagger (independent & MEMM Viterbi decoder)
-- Missed-dose risk model (feature pipeline, heuristic baseline, Logistic Regression, and Gradient Boosting)
-
-All 32 tests pass.
-
----
-
-## Evaluation
-
-### Synthetic prescriptions & model comparison
-
-```bash
-python evaluate.py --synthetic 40
-python compare_models.py
-python eval_risk.py
-```
-
-Results are written to `results_models.json` and `results_risk.json`. These numbers come from **synthetic printed English prescriptions** and simulated adherence logs, and should **not** be presented as real-world clinical accuracy.
-
-### Optional transformer fine-tuning
-
-```bash
-pip install torch transformers accelerate
-python train_transformer.py
-```
-
-### Real prescriptions
-
-If a folder `real_rx/` exists with images and a `truth.json`:
-
-```bash
-python evaluate.py --dir real_rx --truth real_rx/truth.json
-```
+| Welcome & Demo Mode | Scan & Human Review | Today's Schedule | Health Timeline | Family & Caregivers |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Welcome](screenshots/pwa_welcome.png) | ![Scan Review](screenshots/pwa_scan_review.png) | ![Today](screenshots/pwa_today.png) | ![Timeline](screenshots/pwa_timeline.png) | ![Family](screenshots/pwa_family.png) |
 
 ---
 
 ## Architecture
 
 ```
-┌─────────────┐   ┌────────────┐   ┌──────────┐
-│  app.py     │──▶│ extractor  │──▶│ Tesseract │
-│ (Streamlit) │   │  .py       │   │  OCR      │
-└─────┬───────┘   └─────┬──────┘   └──────────┘
-      │                 │
-      │           ┌─────▼──────┐
-      │           │ line_      │  (optional ML)
-      │           │ classifier │
-      │           └────────────┘
-      │
-  ┌───▼───┐   ┌───────────┐   ┌───────────┐
-  │ db.py │◀──│ reminders │   │ notifier  │
-  │SQLite │   │   .py     │   │   .py     │
-  └───────┘   └───────────┘   └───────────┘
+  React 18 + TypeScript + Tailwind PWA (web/)
+  ├── Workbox SW (injectManifest, NetworkFirst clinical APIs, Web Push actions)
+  ├── IndexedDB offline dose queue + TanStack Query + Zustand
+  └── EN / HI UI + Elder-friendly large-target mode
+          │
+          │ HTTPS / Same-origin Proxy (/api/v1)
+          ▼
+  FastAPI API + Scheduler Worker (backend/)
+  ├── Auth: Argon2id + HttpOnly JWT + CSRF double-submit + CareLink RBAC
+  ├── Services: OCR (EXIF strip + MIME sniff + 432-med catalog), Schedule, Web Push
+  ├── APScheduler: 0m / +15m / +60m caregiver escalation, quiet hours, nightly missed
+  └── SQLite (dev) / PostgreSQL (prod) via SQLAlchemy 2 + Alembic
+          │
+          │ Direct import via backend/app/core/__init__.py
+          ▼
+  Shared Python Core (extractor.py, line_classifier.py, ner_tagger.py, risk.py, reminders.py, notifier.py, db.py)
 ```
 
-- **extractor.py** — Image preprocessing, Tesseract OCR, rule-based parser, fuzzy name correction, OCR noise repair, per-line confidence scoring.
-- **line_classifier.py** — TF-IDF char n-gram + logistic regression; decides whether an OCR line is a medicine line.
-- **db.py** — SQLite schema and helpers for patients, family members, prescriptions, medicines, and dose logging.
-- **reminders.py** — Today's schedule, adherence %, refill alerts, follow-up due dates.
-- **notifier.py** — Family email updates (dry-run by default).
-- **app.py** — Streamlit UI with 6 pages, i18n (English/Hindi), and a disclaimer footer.
-- **synth.py** — Synthetic prescription generator for evaluation.
-- **evaluate.py** — Accuracy evaluation against ground truth.
-- **compare_models.py** — Compares rule-based, ML, and hybrid approaches.
+For full details see [ARCHITECTURE.md](ARCHITECTURE.md), [API.md](API.md), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), [EVALUATION.md](EVALUATION.md), [DATA_SOURCES.md](DATA_SOURCES.md), [DECISIONS.md](DECISIONS.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-## Limitations
+## Quickstart
 
-1. **Synthetic evaluation only** — All accuracy numbers come from computer-generated printed English prescriptions. Real-world accuracy on handwritten or low-quality scans will be significantly lower.
-2. **No handwriting support** — Tesseract OCR is designed for printed text. Handwritten prescriptions will produce poor results.
-3. **English-only OCR** — The parser expects English medicine names, dose abbreviations (BD, OD, TDS, 1-0-1), and English text. Non-English prescriptions are not supported.
-4. **Dry-run email by default** — Email notifications are written to `outbox.log` and not actually sent. To send real emails, configure `SS_SMTP_HOST`, `SS_SMTP_PORT`, `SS_SMTP_USER`, and `SS_SMTP_PASS` environment variables.
-5. **Limited drug dictionary** — Only ~30 common Indian medicines are in the known-medicine list. Unknown names are still extracted but flagged with `needs_check`.
-6. **No real chemist ordering, payments, or appointment booking** — These are listed as Future Work.
-7. **No medical advice** — The app explicitly does not diagnose, recommend, or change any medicine.
+### 1. Local Development (Python 3.11+ & Node 20+)
+
+**Prerequisites:**
+- **Tesseract OCR** installed on `PATH` (or set `TESSERACT_CMD` in `.env`). Install Hindi tessdata (`tesseract-ocr-hin`) for `eng+hin` OCR.
+  - Windows: [UB Mannheim Tesseract installer](https://github.com/UB-Mannheim/tesseract/wiki)
+  - Ubuntu/Debian: `sudo apt-get install tesseract-ocr tesseract-ocr-hin`
+  - macOS: `brew install tesseract tesseract-lang`
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+cp .env.example .env
+
+# Run backend API (http://127.0.0.1:8000)
+uvicorn app.main:app --app-dir backend --reload --port 8000
+
+# In another terminal, run the PWA frontend (http://127.0.0.1:5173)
+cd web
+npm install
+npm run dev
+```
+
+On the Welcome screen you can click **"Try Demo Mode (Ramesh Kumar)"** for an isolated sandbox with seeded prescriptions and schedules.
+
+*(Legacy Streamlit prototype remains runnable via `python seed_demo.py` + `streamlit run app.py`.)*
+
+### 2. Docker Compose
+
+```bash
+cp .env.example .env
+# Edit SECRET_KEY and optional VAPID_* keys in .env
+docker compose up --build
+```
+
+Services defined in `docker-compose.yml`:
+- `api`: FastAPI + Uvicorn with Tesseract (`eng` + `hin`)
+- `worker`: Dedicated APScheduler reminder/digest worker (`python -m app.workers.run_worker`)
+- `web`: Nginx serving `web/dist` with gzip, `sw.js` `no-cache`, immutable hashed assets, and `/api/` reverse proxy
+- `postgres`: PostgreSQL 16 (production store)
+
+*(Note: `docker compose` configuration is included and wired for Linux CI; Docker was not installed on the local Windows machine used during development.)*
 
 ---
 
-## Future Work
+## Environment Variables
 
-- Real-time SMS/WhatsApp reminders
-- Handwriting recognition (using a CNN/transformer model)
-- Multi-language prescription OCR (Hindi, regional languages)
-- Integration with pharmacy APIs for auto-refill
-- Doctor appointment booking
-- Mobile app (React Native / Flutter)
+| Variable | Default / Example | Purpose |
+| :--- | :--- | :--- |
+| `SS_DB` | `swasthsaathi.db` | Legacy Streamlit SQLite DB path |
+| `DATABASE_URL` | `sqlite:///./swasthsaathi.db` | SQLAlchemy DB URI (SQLite dev / Postgres prod) |
+| `SECRET_KEY` | *(required in prod)* | JWT signing secret |
+| `FIELD_ENCRYPTION_KEY` | *(empty in dev)* | Optional Fernet key for resting PII columns |
+| `ACCESS_TOKEN_MINUTES` | `15` | Access JWT lifetime |
+| `REFRESH_TOKEN_DAYS` | `30` | Refresh token lifetime |
+| `CORS_ORIGINS` | `http://localhost:5173,...` | Comma-separated allowed browser origins |
+| `TESSERACT_CMD` | *(empty = auto PATH)* | Explicit path to `tesseract` binary |
+| `OCR_FALLBACK` | `none` | Optional `gemini` opt-in OCR fallback (requires user consent checkbox) |
+| `GEMINI_API_KEY` | *(empty)* | Gemini key if `OCR_FALLBACK=gemini` is enabled |
+| `UPLOAD_DIR` | `uploads` | Prescription & vault storage directory |
+| `UPLOAD_RETENTION_DAYS` | `7` | Auto-cleanup retention window for transient scans |
+| `SS_SMTP_HOST` / `PORT` / `USER` / `PASS` | *(empty = dry-run)* | SMTP config; writes `outbox.log` when unset |
+| `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | *(empty)* | Web Push keys for background reminders |
+| `VAPID_CLAIMS_SUB` | `mailto:admin@swasthsaathi.local` | VAPID contact claim |
+| `SENTRY_DSN` | *(empty)* | Optional PHI-scrubbed Sentry error reporting |
+| `ENV` | `development` | `development`, `production`, `test`, or `worker` |
+
+---
+
+## PWA Install & Web Push Setup
+
+### Installing on Mobile
+- **Android Chrome:** Open the HTTPS URL, tap **Install app** in the in-app banner or browser menu -> *Install app*. Opens standalone with launcher icon.
+- **iOS Safari:** Open the HTTPS URL -> tap **Share** -> **Add to Home Screen**. Notifications on iOS 16.4+ require installing to Home Screen first.
+
+### Generating VAPID Keys for Web Push
+```bash
+python scripts/generate_vapid.py
+```
+Copy `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` into `.env` (or your Render/cloud secrets), set `VAPID_CLAIMS_SUB=mailto:you@example.com`, and restart the API + worker.
+
+---
+
+## Verification, Tests & Synthetic Benchmarks
+
+### Automated Checks (latest run on Windows 11, Python 3.14, Node.js)
+- **Core Python unit tests (`python tests.py -v`):** **36 passed** in `91.431s`
+- **Backend API & services (`python -m pytest backend/tests -v --cov=...`):** **23 passed**, **80%** statement coverage (`1771` statements)
+- **Frontend typecheck / i18n / unit tests:** `tsc --noEmit` (0 errors), `npm run check:i18n` (**156** EN/HI keys at 100% parity), `vitest run` (**5 passed**, 2 files), `vite build` (**31** Workbox SW entries precached)
+- **Playwright headless Chromium E2E (`python web/tests/e2e/run_pwa_e2e.py`):** Passed end-to-end (`signup -> onboarding -> scan sample -> edit 850 mg -> confirm -> mark taken -> offline mark taken -> reconnect sync -> caregiver invite & accept`)
+- **Lint (`ruff check`):** `backend/` and `scripts/backup_db.py` passed cleanly; `scripts/backup_db.py` verified producing gzipped SQLite snapshots.
+
+### Extraction & Risk Evaluation (**Synthetic Data Only**)
+
+> **Warning:** Numbers below are measured strictly on **synthetic printed English prescriptions** (`synth.py` with 7 Windows fonts: `arial`, `calibri`, `segoeui`, `times`, `georgia`, `consola`, `cour`) and **simulated patient adherence histories** (`risk.py`). They do **not** represent real-world clinical OCR accuracy on handwritten Indian prescriptions. See [EVALUATION.md](EVALUATION.md).
+
+**Prescription extraction (`evaluate.py --synthetic 40` & `compare_models.py`, 162 ground-truth medicines):**
+
+| Pipeline | Found | False Positives | Precision | Recall | F1 | Dose Acc | Timing Acc | Duration Acc |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Rule-based (`extractor.py`) | 103 | 2 | 0.981 | 0.636 | 0.772 | 0.893 | 0.854 | 0.883 |
+| Hybrid ML Line + Rules | 120 | 8 | 0.938 | 0.741 | 0.828 | 0.908 | 0.867 | 0.892 |
+| NER Tagger (Independent) | 131 | 6 | 0.956 | 0.809 | 0.876 | 0.908 | 0.855 | 0.893 |
+| NER Tagger (Greedy MEMM) | 138 | 7 | 0.952 | 0.852 | 0.899 | 0.862 | 0.848 | 0.899 |
+
+**Missed-dose risk prediction (`eval_risk.py`, 400 synthetic patients / 7,980 test rows, miss rate 0.247):**
+
+| Model / Baseline | ROC AUC | Avg Precision | Brier | Precision | Recall | Threshold |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Prevalence baseline | 0.500 | 0.245 | 0.185 | 0.000 | 0.000 | — |
+| Last-dose-missed baseline | 0.581 | 0.290 | 0.193 | 0.367 | 0.368 | — |
+| Logistic Regression | 0.628 | 0.342 | 0.178 | 0.300 | 0.731 | 0.2 |
+| Gradient Boosting | 0.632 | 0.340 | 0.178 | 0.297 | 0.745 | 0.2 |
+
+---
+
+## Limitations & Roadmap
+
+- **No medical advice or pharmacy ordering:** Record-keeping and reminders only. Every extracted medicine requires human confirmation before saving.
+- **No handwriting OCR model yet:** Printed English and Devanagari Hindi (`eng+hin` where installed) are supported; cursive handwriting requires manual correction on the review screen.
+- **Synthetic evaluation only:** No `real_rx/` dataset of photographed real prescriptions was evaluated here.
+- **Planned future work:** Pill-box photo verification aid, GS1 DataMatrix strip scanning, voice check-ins, on-device WASM OCR (`Tesseract.js`) for zero-upload scanning, and ABDM/ABHA documentation alignment.
 
 ---
 
 ## License
 
 Not intended for production medical use.
-

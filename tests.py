@@ -1,6 +1,7 @@
 """Unit tests for SwasthSaathi. Run: python tests.py"""
 import os, tempfile, unittest
-from datetime import datetime
+from datetime import datetime, date, timedelta
+from extractor import normalize_date
 import db, reminders, notifier, risk, numpy as np
 import ner_tagger as nt, synth
 from extractor import clean_line
@@ -92,7 +93,8 @@ class EnhancementTests(unittest.TestCase):
         if os.path.exists(out): os.remove(out)
         sent = notifier.notify_family(self.con, self.pid, datetime(2026, 11, 25, 23, 0), True, out)
         self.assertEqual(sent, ["amit@example.com"])
-        self.assertIn("not medical advice", open(out).read())
+        with open(out, encoding="utf-8") as f:
+            self.assertIn("not medical advice", f.read())
     def test_notifier_silent_when_nothing_to_report(self):
         self.assertEqual(notifier.notify_family(self.con, self.pid, datetime(2026, 11, 12, 6, 0), True, os.devnull), [])
 
@@ -194,6 +196,69 @@ class ExportDoseLogTests(unittest.TestCase):
         csv_str = db.export_dose_log_csv(con_empty)
         lines = csv_str.strip().split("\n")
         self.assertEqual(len(lines), 1)  # only header
+
+
+class Phase0RepairTests(unittest.TestCase):
+    """Tests for Phase 0 bug fixes: date normalisation, timezone, custom slots, dose states."""
+
+    def setUp(self):
+        self.con = db.connect(":memory:")
+        self.pid = db.add_patient(
+            self.con,
+            "Sita Devi",
+            68,
+            "SD68",
+            timezone="Asia/Kolkata",
+            slot_times={0: "07:30", 1: "13:30", 2: "21:30", "evening": "19:30"},
+        )
+
+    def tearDown(self):
+        self.con.close()
+
+    def test_normalize_date_formats(self):
+        self.assertEqual(normalize_date("12/03/2026"), "2026-03-12")
+        self.assertEqual(normalize_date("12-03-26"), "2026-03-12")
+        self.assertEqual(normalize_date("5 Jan 2026"), "2026-01-05")
+        self.assertEqual(normalize_date("2026-11-12"), "2026-11-12")
+        self.assertEqual(normalize_date(""), "")
+
+    def test_followup_uses_normalized_rx_date(self):
+        parsed = parse_prescription("Dr. Verma, MD\nDate: 12/03/2026\nTab Metformin 500 mg OD\nReview after 2 weeks.")
+        self.assertEqual(parsed["date"], "2026-03-12")
+        db.save_prescription(self.con, self.pid, parsed, start="2026-03-12")
+        fu = reminders.followup_due(self.con, self.pid, datetime(2026, 3, 20, 9, 0))
+        self.assertEqual(fu[0]["due_on"], "2026-03-26")
+        self.assertEqual(fu[0]["days_left"], 6)
+
+    def test_custom_slot_times_and_timezone(self):
+        slots = db.get_patient_slot_times(self.con, self.pid)
+        self.assertEqual(slots[0], "07:30")
+        self.assertEqual(parse_times("1-0-1", slot_times=slots), ["07:30", "21:30"])
+        self.assertEqual(parse_times("BD", slot_times=slots), ["07:30", "19:30"])
+        now_ist = reminders.patient_now(self.con, self.pid)
+        self.assertIsInstance(now_ist, datetime)
+
+    def test_skip_snooze_undo_and_materialize_missed(self):
+        parsed = parse_prescription(TEXT)
+        db.save_prescription(self.con, self.pid, parsed, start="2026-11-12")
+        meds = db.medicines_for_patient(self.con, self.pid)
+        mid = meds[0]["med_id"]
+        now = datetime(2026, 11, 14, 9, 0)
+        db.mark_skipped(self.con, mid, "2026-11-14", "08:00", reason="empty stomach issue")
+        s1 = reminders.todays_schedule(self.con, self.pid, now)
+        self.assertTrue(any(d["med_id"] == mid and d["time"] == "08:00" and d["status"] == "skipped" for d in s1))
+
+        db.undo_dose(self.con, mid, "2026-11-14", "08:00")
+        s2 = reminders.todays_schedule(self.con, self.pid, now)
+        self.assertTrue(any(d["med_id"] == mid and d["time"] == "08:00" and d["status"] == "due now" for d in s2))
+
+        db.mark_snoozed(self.con, mid, "2026-11-14", "08:00", "2026-11-14T09:15:00")
+        s3 = reminders.todays_schedule(self.con, self.pid, now)
+        self.assertTrue(any(d["med_id"] == mid and d["time"] == "08:00" and d["status"] == "snoozed" for d in s3))
+
+        missed_count = db.materialize_missed(self.con, self.pid, date(2026, 11, 13))
+        self.assertGreaterEqual(missed_count, 1)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

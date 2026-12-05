@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ss-bg: #f8fafc;
+  --ss-surface: #ffffff;
+  --ss-border: #cbd5e1;
+  --ss-text: #0f172a;
+  --ss-muted: #475569;
+  --ss-primary: #0f766e;
+  --ss-scale: 1;
+}
+
+.dark {
+  --ss-bg: #0f172a;
+  --ss-surface: #1e293b;
+  --ss-border: #334155;
+  --ss-text: #f8fafc;
+  --ss-muted: #cbd5e1;
+  --ss-primary: #2dd4bf;
+}
+
+.high-contrast {
+  --ss-bg: #ffffff;
+  --ss-surface: #ffffff;
+  --ss-border: #000000;
+  --ss-text: #000000;
+  --ss-muted: #1e293b;
+  --ss-primary: #064e3b;
+}
+
+html {
+  font-size: calc(16px * var(--ss-scale));
+}
+
+body {
+  background-color: var(--ss-bg);
+  color: var(--ss-text);
+  font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Minimum 48px touch targets on interactive elements */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.elder-btn {
+  min-height: 56px;
+}
+
+*:focus-visible {
+  outline: 3px solid #0d9488;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

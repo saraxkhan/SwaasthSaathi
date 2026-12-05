@@ -1,0 +1,23 @@
+[tool.black]
+line-length = 110
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = ["distilbert_out", "eval_synth", "venv", ".venv", "web/node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501", "E731"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = false
+exclude = ["distilbert_out", "eval_synth", "venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests.py", "backend/tests"]
+asyncio_mode = "auto"
